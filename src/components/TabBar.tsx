@@ -2,7 +2,13 @@ import type { ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-const icons: Record<'home' | 'lessons' | 'profile', ReactNode> = {
+const icons: Record<'home' | 'lessons' | 'dictionary' | 'profile', ReactNode> = {
+  dictionary: (
+    <>
+      <path d="M12 6C9.5 4.4 6.2 4.2 3.5 5v13.5c2.7-.8 6-.6 8.5 1 2.5-1.6 5.8-1.8 8.5-1V5c-2.7-.8-6-.6-8.5 1Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M12 6v13.5" fill="none" stroke="currentColor" strokeWidth="2" />
+    </>
+  ),
   home: (
     <path d="M12 3.2 3 10.4V20a1 1 0 0 0 1 1h5.5v-6.5h5V21H20a1 1 0 0 0 1-1v-9.6L12 3.2Z" fill="currentColor" />
   ),
@@ -40,9 +46,11 @@ export function TabBar() {
 
   return (
     <nav className={`tabbar${inLesson ? ' tabbar--video' : ''}`} aria-label={t('tabs.label')}>
+      <span className="tabbar__brand">{t('app.name')}</span>
       {/* «Головна» — найновіше відео (/app). В уроці вкладка підсвічена як поточна. */}
       {tab('home', '/app', inLesson)}
       {tab('lessons', '/lessons')}
+      {tab('dictionary', '/dictionary')}
       {tab('profile', '/profile')}
     </nav>
   )

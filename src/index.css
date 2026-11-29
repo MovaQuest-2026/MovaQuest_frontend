@@ -3,23 +3,23 @@
 
 @layer app {
 :root {
-  --bg: #0b0b0f;
-  --surface: #17171f;
-  --surface-2: #22222d;
-  --border: #2e2e3a;
-  --text: #f4f4f6;
-  --text-dim: #a1a1ad;
-  --accent: #ff5a5f;
-  --accent-text: #ffffff;
-  --success: #3ecf8e;
-  --warning: #f5b84b;
-  --danger: #ff6b6b;
-  --panel-bg: rgb(23 23 31 / 0.92);
-  --tabbar-bg: #000;
-  --tabbar-fg: rgb(255 255 255 / 0.55);
-  --tabbar-fg-active: #fff;
-  --tabbar-border: rgb(255 255 255 / 0.12);
-  --radius: 14px;
+  --bg: #110e0c;
+  --surface: #1b1714;
+  --surface-2: #272019;
+  --border: #372e27;
+  --text: #f8f0e6;
+  --text-dim: #b5a79a;
+  --accent: #ff7a45;
+  --accent-text: #1d0e07;
+  --success: #62d6a0;
+  --warning: #f4bb4e;
+  --danger: #ff7d6e;
+  --panel-bg: rgb(27 23 20 / 0.92);
+  --tabbar-bg: #17120f;
+  --tabbar-fg: rgb(248 240 230 / 0.55);
+  --tabbar-fg-active: #f8f0e6;
+  --tabbar-border: rgb(248 240 230 / 0.1);
+  --radius: 16px;
   /* Контроли поверх відео (кнопки, точки прогресу, повзунок): темні в обох темах, видно на світлому кадрі. */
   --control-bg: rgb(18 18 24 / 0.85);
   --control-ring: inset 0 0 0 1px rgb(255 255 255 / 0.16);
@@ -32,7 +32,9 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
 
-  font: 16px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Onest', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.45 var(--font-body);
   color: var(--text);
   background: var(--bg);
   color-scheme: dark;
@@ -44,41 +46,43 @@
 /* Світла тема. data-theme ставить useSyncTheme (вибір у профілі або системна тема);
    до запуску JS діє prefers-color-scheme. Відео й плеєр лишаються темними в обох темах. */
 :root[data-theme='light'] {
-  --bg: #f6f6f8;
-  --surface: #ffffff;
-  --surface-2: #ececf1;
-  --border: #d9d9e1;
-  --text: #15151c;
-  --text-dim: #5d5d6a;
-  --accent: #e5343c;
-  --success: #0f9a63;
-  --warning: #b97806;
-  --danger: #d63a3a;
-  --panel-bg: rgb(255 255 255 / 0.94);
-  --tabbar-bg: #fff;
-  --tabbar-fg: rgb(21 21 28 / 0.5);
-  --tabbar-fg-active: #15151c;
-  --tabbar-border: rgb(21 21 28 / 0.1);
+  --bg: #faf4ec;
+  --surface: #fffdf9;
+  --surface-2: #f2e9dd;
+  --border: #e4d8c8;
+  --text: #241a13;
+  --text-dim: #6d5e51;
+  --accent: #d6421a;
+  --accent-text: #ffffff;
+  --success: #0d8a58;
+  --warning: #a46603;
+  --danger: #c53a2d;
+  --panel-bg: rgb(255 253 249 / 0.94);
+  --tabbar-bg: #fffdf9;
+  --tabbar-fg: rgb(36 26 19 / 0.52);
+  --tabbar-fg-active: #241a13;
+  --tabbar-border: rgb(36 26 19 / 0.1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --bg: #f6f6f8;
-    --surface: #ffffff;
-    --surface-2: #ececf1;
-    --border: #d9d9e1;
-    --text: #15151c;
-    --text-dim: #5d5d6a;
-    --accent: #e5343c;
-    --success: #0f9a63;
-    --warning: #b97806;
-    --danger: #d63a3a;
-    --panel-bg: rgb(255 255 255 / 0.94);
-    --tabbar-bg: #fff;
-    --tabbar-fg: rgb(21 21 28 / 0.5);
-    --tabbar-fg-active: #15151c;
-    --tabbar-border: rgb(21 21 28 / 0.1);
+    --bg: #faf4ec;
+    --surface: #fffdf9;
+    --surface-2: #f2e9dd;
+    --border: #e4d8c8;
+    --text: #241a13;
+    --text-dim: #6d5e51;
+    --accent: #d6421a;
+  --accent-text: #ffffff;
+    --success: #0d8a58;
+    --warning: #a46603;
+    --danger: #c53a2d;
+    --panel-bg: rgb(255 253 249 / 0.94);
+    --tabbar-bg: #fffdf9;
+    --tabbar-fg: rgb(36 26 19 / 0.52);
+    --tabbar-fg-active: #241a13;
+    --tabbar-border: rgb(36 26 19 / 0.1);
     color-scheme: light;
   }
 }
@@ -2155,11 +2159,11 @@ img {
 
   /* Мініатюри тем завжди показують саму тему, незалежно від поточної. */
   :root {
-    --preview-light-bg: #f6f6f8;
-    --preview-light-line: #d9d9e1;
-    --preview-dark-bg: #17171f;
-    --preview-dark-line: #3a3a48;
-    --preview-button: #3ecf8e;
+    --preview-light-bg: #faf4ec;
+    --preview-light-line: #e4d8c8;
+    --preview-dark-bg: #1b1714;
+    --preview-dark-line: #3f342c;
+    --preview-button: #62d6a0;
   }
 
   .settings-group {
@@ -2627,4 +2631,1074 @@ img {
     display: inline-flex;
     align-items: center;
   }
+}
+
+@layer app {
+.dict {
+  gap: 16px;
+}
+
+.dict > * {
+  flex-shrink: 0;
+}
+
+.dict__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dict__head .page__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dict__count {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dict__book {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.dict__progress-text {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.dict__bar {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.dict__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--success);
+  transition: width 0.3s;
+}
+
+.dict__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-dim);
+}
+
+.dict__search input {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.dict__search:focus-within {
+  border-color: var(--accent);
+}
+
+.dict__clear {
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -12px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+}
+
+.dict .filter-chips {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dict .filter-chips__chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dict__chip-count {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.dict-practice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  text-align: left;
+  color: var(--text);
+}
+
+.dict-practice__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+}
+
+.dict-practice__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dict-practice__text small {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.dict-practice__cta {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.dict__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dict__sort select {
+  min-height: var(--tap);
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.dict__sort select option {
+  color: #15151c;
+  background: #fff;
+}
+
+.dict__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dict__group + .dict__group {
+  margin-top: 8px;
+}
+
+.dict__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dict-lesson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.dict-lesson__cover {
+  width: 28px;
+  aspect-ratio: 9 / 16;
+  border-radius: 5px;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.dict-lesson__count {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.dict-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dict-row__info {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--text);
+}
+
+.dict-row__word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.dict-row__tr {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.dict-dot {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.dict-dot--learned {
+  background: color-mix(in srgb, var(--success) 22%, transparent);
+  color: var(--success);
+}
+
+.dict-dot--missed {
+  background: color-mix(in srgb, var(--danger) 22%, transparent);
+  color: var(--danger);
+}
+
+.dict-dot--new {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--text-dim);
+}
+
+.dict-dot svg {
+  stroke-width: 2.6;
+}
+
+.dict-audio {
+  flex: 0 0 auto;
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.dict-audio--large {
+  width: 52px;
+  height: 52px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.dict-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 36px 8px;
+  text-align: center;
+}
+
+.dict-state--card {
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.dict-state h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dict-state__icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.dict-state__icon--accent {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.dict__sample {
+  position: relative;
+  opacity: 0.6;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+.dict__sample-label {
+  margin-bottom: 4px;
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.dict__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dict__skeleton-bar {
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  animation: dict-pulse 1.6s ease-in-out infinite;
+}
+
+.dict__skeleton-bar--search {
+  height: var(--tap);
+}
+
+.dict__skeleton-bar--chips {
+  height: var(--tap);
+  width: 70%;
+}
+
+@keyframes dict-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dict__skeleton-bar {
+    animation: none;
+  }
+}
+
+.dict-detail__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -8px 0 0 -12px;
+}
+
+.dict-detail__back {
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.dict-detail__label {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dict-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dict-pill--learned {
+  background: color-mix(in srgb, var(--success) 20%, transparent);
+  color: var(--success);
+}
+
+.dict-pill--missed {
+  background: color-mix(in srgb, var(--danger) 20%, transparent);
+  color: var(--danger);
+}
+
+.dict-detail__word h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.dict-detail__tr {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+}
+
+.dict-detail__eyebrow {
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dict-detail__sentence {
+  position: relative;
+  padding: 14px 52px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.dict-detail__sentence .dict-audio {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  background: transparent;
+}
+
+.dict-detail__text {
+  margin-top: 8px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.dict-detail__text mark {
+  padding: 0 4px 2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
+}
+
+.dict-source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.dict-source__cover {
+  width: 48px;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.dict-source__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+}
+
+@layer app {
+.tabbar__brand {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --sidebar-w: 232px;
+    --tabbar-h: 0px;
+    --stage-w: calc(100dvh * 9 / 16);
+  }
+
+  .tabbar {
+    top: 0;
+    right: auto;
+    width: var(--sidebar-w);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 24px 12px;
+    border-top: 0;
+    border-right: 1px solid var(--tabbar-border);
+  }
+
+  .tabbar--video {
+    --tabbar-border: rgb(255 255 255 / 0.08);
+  }
+
+  .tabbar__brand {
+    display: block;
+    padding: 0 14px 24px;
+    color: var(--tabbar-fg-active);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .tabbar__item {
+    flex: 0 0 auto;
+    height: 48px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .tabbar__item:hover {
+    color: var(--tabbar-fg-active);
+    background: color-mix(in srgb, var(--tabbar-fg-active) 8%, transparent);
+  }
+
+  .tabbar__item.active {
+    background: color-mix(in srgb, var(--tabbar-fg-active) 12%, transparent);
+  }
+
+  .tabbar__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .page--with-tabbar {
+    --content-w: 720px;
+    margin-left: var(--sidebar-w);
+    padding: 40px max(32px, calc((100vw - var(--sidebar-w) - var(--content-w)) / 2)) 56px;
+    gap: 24px;
+  }
+
+  .page--with-tabbar:has(.lesson-list) {
+    --content-w: 1040px;
+  }
+
+  .page--with-tabbar .page__title {
+    font-size: 2rem;
+  }
+
+  .lesson-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 16px;
+  }
+
+  .lesson-card {
+    padding: 14px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .lesson-card:not(.lesson-card--disabled):hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    transform: translateY(-2px);
+  }
+
+  .lesson-card__cover {
+    flex-basis: 96px;
+    width: 96px;
+  }
+
+  .dict-row,
+  .dict-lesson {
+    padding-inline: 4px;
+  }
+
+  .player--with-tabbar {
+    margin-left: var(--sidebar-w);
+  }
+
+  .player--with-tabbar .player__overlay,
+  .comments-sheet {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(100%, var(--stage-w));
+  }
+
+  .comments-sheet {
+    border-radius: 16px;
+    bottom: 16px;
+    height: 60%;
+  }
+}
+}
+
+@layer app {
+/* ---------- Редизайн: теплий «іспанський вечір» ---------- */
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-glow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 28px -18px rgb(0 0 0 / 0.7);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'] {
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 24px -16px rgb(80 48 20 / 0.35);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 24px -16px rgb(80 48 20 / 0.35);
+    --accent-text: #ffffff;
+  }
+}
+
+body {
+  background:
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+.page__title,
+.section-title,
+.stat,
+.lesson-card__title,
+.auth__brand,
+.tabbar__brand {
+  font-family: var(--font-display);
+}
+
+.page {
+  gap: 22px;
+  padding-top: 28px;
+}
+
+.page__title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.page__subtitle {
+  max-width: 46ch;
+  line-height: 1.5;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.btn {
+  border-radius: 999px;
+  padding-inline: 22px;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s, border-color 0.18s;
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--accent-glow);
+  font-weight: 700;
+}
+
+.btn--primary:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.btn--danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.input {
+  background: var(--surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segmented__item {
+  border-radius: 999px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.segmented--grid .segmented__item {
+  border-radius: var(--radius);
+}
+
+.segmented__item[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.card {
+  box-shadow: var(--shadow-card);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.badge {
+  padding: 3px 10px;
+  letter-spacing: 0.01em;
+}
+
+.badge--new {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.notice {
+  border: 1px solid var(--border);
+}
+
+.steps__dot {
+  height: 5px;
+  border-radius: 3px;
+}
+
+.dialog {
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+}
+
+.dialog-backdrop {
+  backdrop-filter: blur(6px);
+}
+
+/* Серії */
+
+.lesson-list {
+  gap: 16px;
+}
+
+.lesson-card {
+  position: relative;
+  padding: 12px;
+  gap: 16px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s var(--ease), border-color 0.2s, box-shadow 0.25s var(--ease);
+}
+
+.lesson-card__cover {
+  flex-basis: 84px;
+  width: 84px;
+  border-radius: 14px;
+  box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.6);
+}
+
+.lesson-card__body {
+  padding-block: 4px;
+}
+
+.lesson-card__title {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lesson-card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.filter-chips__chip {
+  border-radius: 999px;
+}
+
+/* Нижня панель: активна вкладка — таблетка з акцентною точкою */
+
+.tabbar {
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.tabbar__item {
+  position: relative;
+  letter-spacing: 0.02em;
+  transition: color 0.18s;
+}
+
+.tabbar__item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.tabbar--video .tabbar__item.active::before {
+  background: var(--accent);
+}
+
+/* Словник і профіль */
+
+.dict__head,
+.dict__book,
+.dict-practice,
+.account-card {
+  box-shadow: var(--shadow-card);
+}
+
+.dict__bar {
+  border-radius: 999px;
+}
+
+.dict__search {
+  border-radius: 999px;
+}
+
+.stat {
+  letter-spacing: -0.03em;
+}
+
+.auth__brand {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.google-btn {
+  border-radius: 999px;
+}
+
+.result-modal {
+  border-radius: 26px;
+}
+
+/* Десктоп: вузька рейка з іконками, весь простір — відео й контенту */
+
+@media (min-width: 900px) {
+  :root {
+    --sidebar-w: 88px;
+  }
+
+  .tabbar {
+    padding: 20px 10px;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: none;
+    border-right-color: transparent;
+    background: transparent;
+  }
+
+  .tabbar--video {
+    --tabbar-border: transparent;
+  }
+
+  .tabbar__brand {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 14px;
+    background: var(--accent);
+    color: transparent;
+    font-size: 0;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--accent-glow);
+  }
+
+  .tabbar__brand::before {
+    content: 'M';
+    color: var(--accent-text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .tabbar__item {
+    width: 68px;
+    height: 64px;
+    padding: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 18px;
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .tabbar__item:hover {
+    background: color-mix(in srgb, var(--tabbar-fg-active) 7%, transparent);
+  }
+
+  .tabbar__item.active {
+    background: var(--accent-soft);
+    color: var(--tabbar-fg-active);
+  }
+
+  .tabbar--video .tabbar__item.active {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .tabbar__item.active::before {
+    display: none;
+  }
+
+  .tabbar__item.active .tabbar__icon {
+    color: var(--accent);
+  }
+
+  .tabbar__icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .page--with-tabbar {
+    padding-top: 56px;
+  }
+
+  .page--with-tabbar .page__title {
+    font-size: 2.8rem;
+  }
+
+  .lesson-card {
+    padding: 16px;
+  }
+
+  .lesson-card__cover {
+    flex-basis: 104px;
+    width: 104px;
+    border-radius: 16px;
+  }
+
+  .lesson-card:not(.lesson-card--disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card), 0 18px 36px -20px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .lesson-card,
+  .tabbar__item {
+    transition: none;
+  }
+}
+}
+
+@layer app {
+.dict-detail__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.dict-detail__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.dict-detail__stats strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.dict-detail__stats span {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
 }
