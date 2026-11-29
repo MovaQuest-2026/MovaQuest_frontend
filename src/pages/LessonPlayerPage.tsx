@@ -243,6 +243,20 @@ export function LessonPlayerPage() {
     videoRef.current?.seek(Math.max(0, target.pauseAt - CONTEXT_LEAD_SEC))
   }
 
+  const jumpGapId = (location.state as { gapId?: string } | null)?.gapId
+  const jumpDone = useRef<string | null>(null)
+  const machineStatus = machine?.status
+  useEffect(() => {
+    if (!jumpGapId || load !== 'ready' || jumpDone.current === location.key) return
+    if (machineStatus !== 'playing' && machineStatus !== 'awaitingAnswer') return
+    const s = usePlayerStore.getState()
+    const target = s.lesson?.gaps.find((g) => g.id === jumpGapId)
+    if (!target) return
+    jumpDone.current = location.key
+    if (s.machine?.results.some((r) => r.gapId === jumpGapId)) retryGap(jumpGapId)
+    else seek(Math.max(0, target.pauseAt - CONTEXT_LEAD_SEC))
+  })
+
   // Дотик будь-де по відео: пауза одразу (без чекання на другий дотик); «undo» повертає її, якщо це був подвійний дотик.
   const togglePause = (): (() => void) | null => {
     const { machine: m, userPaused: was } = usePlayerStore.getState()

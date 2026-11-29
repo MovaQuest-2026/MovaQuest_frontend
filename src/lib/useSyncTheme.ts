@@ -5,7 +5,7 @@ export type Theme = 'light' | 'dark'
 
 const QUERY = '(prefers-color-scheme: light)'
 /** Колір рядка стану браузера, як --bg у index.css. */
-const THEME_COLOR: Record<Theme, string> = { dark: '#0b0b0f', light: '#f6f6f8' }
+const THEME_COLOR: Record<Theme, string> = { dark: '#110e0c', light: '#faf4ec' }
 
 function subscribe(onChange: () => void) {
   const mq = window.matchMedia(QUERY)

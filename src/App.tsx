@@ -13,6 +13,8 @@ import { AuthPage } from './pages/AuthPage'
 import { AuthCallbackPage } from './pages/AuthCallbackPage'
 import { LatestLessonPage } from './pages/LatestLessonPage'
 import { OnboardingPage } from './pages/OnboardingPage'
+import { DictionaryPage } from './pages/DictionaryPage'
+import { DictionaryWordPage } from './pages/DictionaryWordPage'
 import { LessonsPage } from './pages/LessonsPage'
 import { LessonPlayerPage } from './pages/LessonPlayerPage'
 import { LessonResultPage } from './pages/LessonResultPage'
@@ -64,6 +66,8 @@ function App() {
       <Route path="/home" element={app(<LatestLessonPage />)} />
       <Route path="/lesson" element={app(<LatestLessonPage />)} />
       <Route path="/lessons" element={app(<LessonsPage />)} />
+      <Route path="/dictionary" element={app(<DictionaryPage />)} />
+      <Route path="/dictionary/:lessonId/:gapId" element={app(<DictionaryWordPage />)} />
       <Route path="/lesson/:lessonId" element={app(<LessonPlayerPage />)} />
       <Route path="/lesson/:lessonId/result" element={app(<LessonResultPage />)} />
       <Route path="/profile" element={app(<ProfilePage />)} />

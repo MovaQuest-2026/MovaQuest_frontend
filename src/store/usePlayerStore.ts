@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { trackLessonStarted } from '../api/analytics'
+import { practiceWords } from '../api/dictionary'
 import {
   createInitialState,
   restoreState,
@@ -96,6 +97,9 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
       if (r.resolution === 'correct' && !machine.results.some((p) => p.gapId === r.gapId && p.resolution === 'correct')) {
         user.recordWordLearned(lesson.id, r.gapId)
       }
+    }
+    if (user.account && machine.practiceGapId && event.type === 'RESULT' && event.verdict === 'correct') {
+      practiceWords(user.account.id, [{ lessonId: lesson.id, gapId: machine.practiceGapId }]).catch(() => {})
     }
     trackTransition(lesson, machine, next, event)
   },

@@ -22,6 +22,7 @@
   "tabs": {
     "home": "Inicio",
     "lessons": "Series",
+    "dictionary": "Diccionario",
     "profile": "Perfil",
     "label": "Navegación principal"
   },
@@ -71,6 +72,49 @@
       "score": "{{correct}}/{{total}}"
     },
     "empty": "Todavía no hay series."
+  },
+  "dictionary": {
+    "title": "Diccionario",
+    "back": "Volver al diccionario",
+    "progress": "{{learned}} de {{total}} aprendidas",
+    "search": "Buscar palabras o traducciones",
+    "searchEs": "Buscar palabras en español",
+    "searchLabel": "Buscar palabras",
+    "clear": "Borrar búsqueda",
+    "filter": { "all": "Todas", "learned": "Aprendidas", "toLearn": "Por aprender" },
+    "practice": {
+      "title": "Un poco de práctica marca la diferencia.",
+      "hint": "Di las palabras que aún no te han salido.",
+      "cta": "Practicar palabras ({{count}})"
+    },
+    "yourWords": "Tus palabras",
+    "results": "Resultados: {{count}}",
+    "sortLabel": "Ordenar palabras",
+    "sort": { "lesson": "Por vídeo", "alpha": "A–Z" },
+    "status": { "learned": "Dicha correctamente", "missed": "Aún sin decir", "new": "Sin practicar" },
+    "audio": "Escuchar la pronunciación de {{word}}",
+    "noResults": { "title": "No hay palabras", "text": "Prueba con otra palabra.", "clear": "Borrar búsqueda" },
+    "guest": {
+      "title": "Inicia sesión para guardar tus palabras",
+      "text": "Cada palabra que dices en un vídeo aparece aquí para practicarla de nuevo.",
+      "cta": "Entrar",
+      "preview": "Así será tu diccionario"
+    },
+    "empty": {
+      "title": "Tu primera palabra te espera",
+      "text": "Mira un vídeo y di una palabra. Aparecerá aquí.",
+      "cta": "Ver un vídeo"
+    },
+    "detail": {
+      "title": "Palabra",
+      "inContext": "En contexto",
+      "source": "Dónde la encontraste",
+      "atTime": "En {{time}}",
+      "repeats": "Repeticiones",
+      "lastPracticed": "Última práctica",
+      "practice": "Practicar esta palabra",
+      "notFound": "Palabra no encontrada."
+    }
   },
   "outcome": {
     "perfect": "Perfecto",
