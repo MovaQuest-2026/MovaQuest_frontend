@@ -8,7 +8,7 @@ const word = (gapId: string, daysAgo: number, practiceCount = 1): ReviewEntry =>
 
 describe('review schedule', () => {
   it('uses the practice count as the interval index and retires at five', () => {
-    expect([0, 1, 2, 3, 4, 5, 6].map(nextIntervalDays)).toEqual([1, 3, 7, 21, 60, Infinity, Infinity])
+    expect([0, 1, 2, 3, 4, 5, 6].map(nextIntervalDays)).toEqual([0, 0, 7, 21, 60, Infinity, Infinity])
   })
 
   it('includes the due boundary and excludes recent, future, invalid, and retired words', () => {

@@ -1,7 +1,7 @@
 import type { DictionaryWordStats } from '../../api/dictionary'
 
-export const REVIEW_EVERY_LESSONS = 50
-export const REVIEW_INTERVAL_DAYS = [1, 3, 7, 21, 60] as const
+export const REVIEW_EVERY_LESSONS = 20
+export const REVIEW_INTERVAL_DAYS = [0, 0, 7, 21, 60] as const
 export const RETIRED_PRACTICE_COUNT = 5
 export const DAY_MS = 86_400_000
 
