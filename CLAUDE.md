@@ -23,6 +23,7 @@ Vite, React 18, TypeScript, react-router-dom, Zustand (з persist), react-i18nex
 
 ## Архітектура
 - Усі дані йдуть через src/api/*.ts. Компоненти не імпортують src/mocks напряму.
+- Каталог і URL файлових відео надходять із `GET /api/v1/content/lessons` (src/api/getLessons.ts, getLesson.ts), а cues і gaps лишаються в src/mocks/lessons/*.json, бо бекенд не має для них ендпоінта; `VITE_MOCK_LESSONS=true` примусово вмикає вбудований мок, а при помилках або порожньому каталозі він слугує резервним джерелом.
 - Бекенд викликаємо тільки через `apiFetch` з src/api/http.ts (база `/api/v1`, CSRF-заголовок для змінних запитів). Браузер ходить на той самий origin: `/api/*` проксіює vercel.json на Render, локально `server.proxy` у vite.config.ts (`VITE_API_PROXY_TARGET`). Напряму на onrender.com не ходимо: бекенд відхиляє cross-site вхід, а cookie `SameSite=lax`.
 - Розпізнавання мови тільки через evaluateAnswer() з src/api/evaluateAnswer.ts: `POST /api/v1/transcription` (Deepgram Nova-3, es; multipart `audio` + повторюване `hint` з answer і accept). Бекенд віддає лише транскрипт, вердикт рахує matchAnswer на фронті. На MVP ендпоінт відкритий і гостям; якщо бекенд знову вимагатиме сесію (401), панель покаже підказку увійти й ввід текстом (`SpeechError signInRequired`). `VITE_MOCK_SPEECH=true` вмикає мок без бекенду. Web Speech API як основу не використовуємо.
 - Логіка уроку це автомат у features/player/gapMachine.ts без React, з юніт-тестами.
