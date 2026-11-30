@@ -1,4 +1,17 @@
 {
+  "review": {
+    "title": "Word review",
+    "caption": "From video «{{title}}»",
+    "question": "Translate the word «{{word}}» into Spanish",
+    "correct": "¡Muy bien!",
+    "answer": "The correct answer",
+    "tryAgain": "Not quite. Try once more.",
+    "nextReview_one": "You'll see this word again in {{days}} day.",
+    "nextReview_other": "You'll see this word again in {{days}} days.",
+    "repeatTomorrow": "We'll repeat it tomorrow.",
+    "retired": "You've mastered this word!",
+    "continue": "Continue"
+  },
   "app": {
     "name": "MovaQuest",
     "loading": "Loading…",

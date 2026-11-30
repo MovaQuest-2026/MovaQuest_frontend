@@ -4,6 +4,16 @@
 @layer app {
 :root {
   --bg: #110e0c;
+  --review-paper: #fffdf9;
+  --review-ink: #241a13;
+  --review-muted: #6d5e51;
+  --review-panel: #1b1714;
+  --review-control: #272019;
+  --review-text: #f8f0e6;
+  --review-text-dim: #b5a79a;
+  --review-success: #62d6a0;
+  --review-danger: #ff7d6e;
+  --review-accent: #ff7a45;
   --surface: #1b1714;
   --surface-2: #272019;
   --border: #372e27;
@@ -3701,4 +3711,64 @@ h3,
   color: var(--text-dim);
   font-size: 0.8rem;
 }
+}
+@layer app {
+  .review {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    margin-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+    background: var(--review-paper);
+    color: var(--review-ink);
+  }
+
+  .review__question {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+    padding: 32px 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .review__caption {
+    color: var(--review-muted);
+    font-size: 0.875rem;
+  }
+
+  .review__question h1 {
+    font-size: clamp(1.75rem, 6vw, 2.75rem);
+    line-height: 1.2;
+  }
+
+  .review__panel {
+    --panel-bg: var(--review-panel);
+    --surface: var(--review-panel);
+    --surface-2: var(--review-control);
+    --text: var(--review-text);
+    --text-dim: var(--review-text-dim);
+    --success: var(--review-success);
+    --danger: var(--review-danger);
+    --accent: var(--review-accent);
+    --accent-text: var(--review-ink);
+    --border: var(--review-muted);
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    color-scheme: dark;
+  }
+
+  .review__correct {
+    color: var(--success);
+    font-size: 2rem;
+  }
 }

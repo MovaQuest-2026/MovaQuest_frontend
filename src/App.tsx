@@ -24,6 +24,7 @@ import { ProfilePage } from './pages/ProfilePage'
 const PrototypeApp = lazy(() => import('./prototype/PrototypeApp'))
 // Політика конфіденційності: довгі тексти трьома мовами, тож окремий лінивий чанк.
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
+const ReviewPage = lazy(() => import('./pages/ReviewPage'))
 
 // Хто зареєструвався, але не завершив онбординг, бачить його знову на будь-якій сторінці застосунку.
 // Гостей це не стосується: вхід необов'язковий.
@@ -67,6 +68,7 @@ function App() {
       <Route path="/lesson" element={app(<LatestLessonPage />)} />
       <Route path="/lessons" element={app(<LessonsPage />)} />
       <Route path="/dictionary" element={app(<DictionaryPage />)} />
+      <Route path="/review" element={app(<Suspense fallback={null}><ReviewPage /></Suspense>)} />
       <Route path="/dictionary/:lessonId/:gapId" element={app(<DictionaryWordPage />)} />
       <Route path="/lesson/:lessonId" element={app(<LessonPlayerPage />)} />
       <Route path="/lesson/:lessonId/result" element={app(<LessonResultPage />)} />

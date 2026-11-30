@@ -63,6 +63,7 @@ interface UserState {
   likedLessons: string[]
   /** Збережені уроки (закладка в стрічці). */
   savedLessons: string[]
+  lessonsSinceReview: number
 
   setAccount: (account: Account | null) => void
   /** Акаунт видалено на сервері: виходимо й прибираємо з пристрою все, що йому належало (прогрес, кеш, реакції, мета). */
@@ -163,6 +164,7 @@ export function migrateUserState(persisted: unknown, version: number): Record<st
     }
   }
   if (version < 12) state = { ...state, speakMode: null }
+  if (version < 13) state = { ...state, lessonsSinceReview: 0 }
   return state
 }
 
@@ -188,6 +190,7 @@ export const useUserStore = create<UserState>()(
       activeLessons: {},
       likedLessons: [],
       savedLessons: [],
+      lessonsSinceReview: 0,
 
       // Прогрес належить акаунту: при виході зберігаємо його, при вході повертаємо; гість починає з порожнього.
       // Незавершені уроки гостя після входу переходять в акаунт (якщо в нього цього уроку ще немає).
@@ -279,7 +282,7 @@ export const useUserStore = create<UserState>()(
     }),
     {
       name: 'movaquest-user-v1',
-      version: 12,
+      version: 13,
       migrate: (persisted, version) => migrateUserState(persisted, version) as unknown as UserState,
     },
   ),
