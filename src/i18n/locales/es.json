@@ -1,4 +1,17 @@
 {
+  "review": {
+    "title": "Repaso de vocabulario",
+    "caption": "Del vídeo «{{title}}»",
+    "question": "Traduce la palabra «{{word}}» al español",
+    "correct": "¡Muy bien!",
+    "answer": "La respuesta correcta",
+    "tryAgain": "No exactamente. Inténtalo una vez más.",
+    "nextReview_one": "Volverás a ver esta palabra dentro de {{days}} día.",
+    "nextReview_other": "Volverás a ver esta palabra dentro de {{days}} días.",
+    "repeatTomorrow": "Repasaremos esta palabra mañana.",
+    "retired": "¡Ya dominas esta palabra!",
+    "continue": "Continuar"
+  },
   "app": {
     "name": "MovaQuest",
     "loading": "Cargando…",

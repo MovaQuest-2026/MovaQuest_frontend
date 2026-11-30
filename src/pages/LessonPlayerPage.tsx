@@ -22,6 +22,7 @@ import type { VideoHandle } from '../features/player/video/types'
 import { DevSpeechPanel } from '../features/speech/DevSpeechPanel'
 import { usePlayerStore } from '../store/usePlayerStore'
 import { useUserStore } from '../store/useUserStore'
+import { feedReviewDue } from '../features/review/feedReview'
 
 const FEED_TRANSITION_MS = 220
 /** Два дотики по відео швидше за цей час і ближче за DOUBLE_TAP_DIST: лайк (перший дотик уже поставив паузу, її знімаємо). */
@@ -71,6 +72,11 @@ export function LessonPlayerPage() {
   const feed = useLessonFeed(lessonId)
   const [motion, setMotion] = useState<{ kind: 'leave' | 'bounce'; dir: FeedDirection; id: number } | null>(null)
   const motionTimer = useRef(0)
+  const navigationKey = useRef<string | null>(location.key)
+  useEffect(() => {
+    navigationKey.current = location.key
+    return () => { navigationKey.current = null }
+  }, [location.key])
   useEffect(() => () => window.clearTimeout(motionTimer.current), [])
   // Шари, що їдуть за пальцем: відео й оверлей (TabBar лишається на місці).
   const mainRef = useRef<HTMLElement>(null)
@@ -95,9 +101,13 @@ export function LessonPlayerPage() {
     // Догортуємо від поточного зсуву (палець, клавіша чи коліщатко) до краю екрана.
     const height = mainRef.current?.clientHeight ?? window.innerHeight
     moveLayers(dir === 'next' ? -height : height, `transform ${FEED_TRANSITION_MS}ms cubic-bezier(0.4, 0, 0.9, 0.6)`)
-    motionTimer.current = window.setTimeout(() => {
+    const key = location.key
+    motionTimer.current = window.setTimeout(async () => {
+      const review = await feedReviewDue(lessonId, target)
+      if (navigationKey.current !== key) return
       setMotion(null)
-      navigate(`/lesson/${target}`, { state: { enter: dir } })
+      if (review) navigate('/review', { state: { next: target, enter: dir } })
+      else navigate(`/lesson/${target}`, { state: { enter: dir } })
     }, FEED_TRANSITION_MS)
   }
   const gestures = useFeedGestures({

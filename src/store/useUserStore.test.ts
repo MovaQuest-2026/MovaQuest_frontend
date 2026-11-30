@@ -33,6 +33,7 @@ describe('useUserStore', () => {
       completedLessons: {},
       activeLessons: {},
       speakMode: null,
+      lessonsSinceReview: 0,
     })
     expect(migrateUserState({ subtitleMode: 'off' }, 2)).toMatchObject({ subtitleLangs: [] })
   })
@@ -42,7 +43,13 @@ describe('useUserStore', () => {
       level: 'B1',
       micPermission: 'granted',
       speakMode: null,
+      lessonsSinceReview: 0,
     })
+  })
+
+  it('adds the review counter in v13 and preserves it on subsequent loads', () => {
+    expect(migrateUserState({ speakMode: 'hold' }, 12)).toEqual({ speakMode: 'hold', lessonsSinceReview: 0 })
+    expect(migrateUserState({ lessonsSinceReview: 49 }, 13)).toEqual({ lessonsSinceReview: 49 })
   })
 
   it('toggles liked and saved lessons', () => {
