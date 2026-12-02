@@ -1,0 +1,44 @@
+src/components/ConsentBanner.tsx
+  s_14d5b56ab9800f::t_0d18dff6af2c79 1-26
+src/i18n/locales/uk.json
+  s_14d5b56ab9800f::t_0d18dff6af2c79 334-340
+.env.example
+  s_14d5b56ab9800f::t_2f155971e1af8e 29,31
+src/i18n/locales/en.json
+  s_14d5b56ab9800f::t_0d18dff6af2c79 326-332
+src/features/account/completeSignIn.ts
+  s_14d5b56ab9800f::t_deb4ab7e2f36b8 3,27
+src/i18n/locales/es.json
+  s_14d5b56ab9800f::t_0d18dff6af2c79 327-333
+src/index.css
+  s_14d5b56ab9800f::t_0d18dff6af2c79 2631-2664
+src/api/analytics.ts
+  s_14d5b56ab9800f::t_c999a16afb66b0 5,8,46-47,49-63,68-80,88-98,102,104-195,199,202-218,220,237-240,272
+  s_14d5b56ab9800f::t_deb4ab7e2f36b8 64-67
+src/features/player/MicButton.tsx
+  s_14d5b56ab9800f::t_deb4ab7e2f36b8 4,47,66-72,78
+src/App.tsx
+  s_14d5b56ab9800f::t_deb4ab7e2f36b8 9,93-94
+  s_14d5b56ab9800f::t_0d18dff6af2c79 1,8,36-44,56,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5433cc8a05163153573420f5b4ae17fbe9bffeaa",
+  "prompts": {},
+  "humans": {
+    "h_dfa0da26a12699": {
+      "author": "Vindener <vindener12@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_14d5b56ab9800f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd1d2ab2-ad4f-4c96-a95b-3db9a4c048ca",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
