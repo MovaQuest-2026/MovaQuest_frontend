@@ -1,0 +1,105 @@
+src/pages/DictionaryPage.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-282
+src/api/analytics.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 247-254
+src/api/dictionary.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-30
+src/api/dictionaryMock.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-62
+src/features/dictionary/useDictionary.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-114
+src/features/dictionary/formatTime.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-4
+src/store/usePlayerStore.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 3,101-102
+  s_14d5b56ab9800f::t_918bdde365e743 103
+CLAUDE.md
+  s_14d5b56ab9800f::t_ae95d632deef2f 26,43,53
+  s_14d5b56ab9800f::t_2fb5abc0d5ee81 54
+src/features/review/feedReview.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-59
+src/features/review/schedule.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-45
+src/components/TabBar.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 5-11,49,53
+src/features/review/reviewReducer.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-17
+src/App.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 18-19,29,83-85
+src/i18n/locales/es.json
+  s_14d5b56ab9800f::t_ae95d632deef2f 2-14,38,89-131
+src/i18n/locales/uk.json
+  s_14d5b56ab9800f::t_ae95d632deef2f 2-16,40,91-133
+src/lib/useSyncTheme.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 8
+src/api/lessons.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1,4-15,86-192
+src/pages/ReviewPage.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-170
+.env.example
+  s_14d5b56ab9800f::t_ae95d632deef2f 9-12
+src/features/review/getDueReview.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-38
+src/pages/DictionaryWordPage.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-109
+src/i18n/locales/en.json
+  s_14d5b56ab9800f::t_ae95d632deef2f 2-14,38,89-131
+src/types/catalog.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 6
+src/features/review/schedule.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-41
+src/store/useUserStore.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 66,167,193,285
+src/features/review/reviewFlow.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-35
+src/features/review/feedReview.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-30
+src/features/review/reviewTranslations.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-25
+src/api/dictionary.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-42
+src/index.css
+  s_14d5b56ab9800f::t_ae95d632deef2f 6-32,45-47,59-74,80-95,2172-2176,2646-3772
+  s_14d5b56ab9800f::t_3f8fa25003188e 3773-3775
+src/features/review/getDueReview.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-29
+src/api/getLessons.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 2-11,33,39-66
+  s_14d5b56ab9800f::t_867bdb418e5dfa 67
+src/api/getLesson.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 2,12-17
+src/features/dictionary/parts.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-89
+src/features/player/MicButton.tsx
+  s_14d5b56ab9800f::t_3f8fa25003188e 74
+  s_14d5b56ab9800f::t_ae95d632deef2f 8,34,41,53-57,89,94,96,100,104-106,108,111
+src/features/review/reviewReducer.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 1-22
+src/store/useUserStore.test.ts
+  s_14d5b56ab9800f::t_ae95d632deef2f 36,46,50-52
+  s_14d5b56ab9800f::t_8a81055335d71e 53-54
+src/pages/LessonPlayerPage.tsx
+  s_14d5b56ab9800f::t_ae95d632deef2f 25,75-79,104-107,109-110,256-268
+  s_14d5b56ab9800f::t_efb6375100160a 269
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f6eee696cecd2c64edc5da7cc33ad0d6a89f4a5",
+  "prompts": {},
+  "humans": {
+    "h_dfa0da26a12699": {
+      "author": "Vindener <vindener12@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_14d5b56ab9800f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd1d2ab2-ad4f-4c96-a95b-3db9a4c048ca",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
