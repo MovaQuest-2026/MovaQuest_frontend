@@ -1,0 +1,38 @@
+src/landing/landing.css
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 104-107
+src/i18n/locales/privacy/es.json
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 25,126
+src/lib/legal.ts
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 2,4-6
+src/i18n/locales/privacy/uk.json
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 25,126
+src/landing/LandingPage.tsx
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 1,4,78,84,88,112,129,167,173-174,226,230,245,256-262,265,272-275,301,306,392,397,426,428-430,433-436,451,455-458
+index.html
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 10-16,18-23,26-29
+src/i18n/locales/privacy/en.json
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 25,126
+docs/privacy-policy.md
+  s_82b5d8b57d73c8::t_4df8eb05a56e82 3,7,11-12,21,102,127,151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "94a29e3fce940801c8b1a3bc75d59e0f28bf870b",
+  "prompts": {},
+  "humans": {
+    "h_dfa0da26a12699": {
+      "author": "Vindener <vindener12@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_82b5d8b57d73c8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "358a44a0-4a0c-47c6-a039-f7b1f6577662",
+        "model": "unknown"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
