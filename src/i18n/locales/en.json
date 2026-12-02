@@ -323,5 +323,12 @@
   "legal": {
     "link": "Privacy Policy",
     "agree": "By continuing, you accept our <link>Privacy Policy</link>."
+  },
+  "consent": {
+    "title": "Analytics cookies",
+    "body": "We use Google Analytics to understand how the app is used. Nothing is sent until you agree.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "privacy": "Privacy policy"
   }
 }

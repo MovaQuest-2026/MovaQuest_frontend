@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { trackMicDenied } from '../../api/analytics'
+import { trackMicDenied, trackMicPermission } from '../../api/analytics'
 import { evaluateAnswer, SpeechError } from '../../api/evaluateAnswer'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { useUserStore, type SpeakMode } from '../../store/useUserStore'
@@ -44,6 +44,7 @@ export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, 
   const dispatch = usePlayerStore((s) => s.dispatch)
   const setMicPermission = useUserStore((s) => s.setMicPermission)
   const deniedReported = useRef(false)
+  const grantedReported = useRef(false)
   const hold = mode === 'hold'
   const pressedAt = useRef<number | null>(null)
   const [tooShort, setTooShort] = useState(false)
@@ -62,12 +63,19 @@ export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, 
             : 'idle'
 
   useEffect(() => {
-    if (capture.state === 'recording') dispatch({ type: 'START_LISTENING' })
+    if (capture.state === 'recording') {
+      dispatch({ type: 'START_LISTENING' })
+      if (!grantedReported.current) {
+        grantedReported.current = true
+        trackMicPermission(true)
+      }
+    }
     if (denied) {
       setMicPermission(capture.state === 'denied' ? 'denied' : 'unsupported')
       if (!deniedReported.current) {
         deniedReported.current = true
         trackMicDenied(lessonId, gapId)
+        trackMicPermission(false)
         onDenied?.()
       }
     }

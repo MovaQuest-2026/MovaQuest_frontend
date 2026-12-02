@@ -2628,3 +2628,37 @@ img {
     align-items: center;
   }
 }
+
+@layer app {
+  .consent {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--tabbar-h, 48px) + env(safe-area-inset-bottom, 0px) + 8px);
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  .consent__text { margin: 0; flex: 1 1 220px; color: var(--text-dim); }
+  .consent__text a { color: var(--text); text-decoration: underline; }
+  .consent__actions { display: flex; gap: 8px; }
+  .consent__btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--text-dim);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+  }
+  .consent__btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+}
