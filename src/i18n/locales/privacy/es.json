@@ -22,7 +22,7 @@
             "Puedes ver los vídeos y responder sin cuenta. Los invitados no nos dan nombre ni email; sus ajustes y lecciones sin terminar se quedan en el navegador.",
             "Tu voz se graba solo durante una pausa, mientras respondes, y solo para reconocer la palabra. La grabación va a nuestro servidor y al servicio de reconocimiento de voz Deepgram. Nunca la usamos para publicidad.",
             "Si creas una cuenta, guardamos tu email, nombre, ajustes y progreso para que estén disponibles en todos tus dispositivos.",
-            "No vendemos datos personales ni mostramos anuncios."
+            "No vendemos datos personales. Por ahora la app no muestra anuncios; si añadimos anuncios o una suscripción de pago, antes actualizaremos esta política."
           ]
         }
       ]
@@ -123,7 +123,7 @@
               ["Vercel Inc. (EE. UU.)", "alojamiento de la aplicación web, proxy de solicitudes", "datos técnicos; todas las solicitudes a la API pasan por él"],
               ["Render Services, Inc. (EE. UU.)", "alojamiento del servidor y la base de datos", "datos de cuenta, perfil, progreso y comentarios"],
               ["Deepgram, Inc. (EE. UU.)", "reconocimiento de voz", "audio de la respuesta y las palabras esperadas"],
-              ["Google LLC / Google Ireland Ltd.", "inicio de sesión con Google, Google Analytics, Google Fonts en la página principal", "datos de tu perfil de Google (si lo eliges), eventos de analítica, dirección IP al cargar las fuentes"],
+              ["Google LLC / Google Ireland Ltd.", "inicio de sesión con Google, Google Analytics, Google Fonts", "datos de tu perfil de Google (si lo eliges), eventos de analítica, dirección IP al cargar las fuentes"],
               ["TikTok (ByteDance)", "reproductor integrado en algunas lecciones", "al abrir una de estas lecciones, TikTok recibe tu IP y datos del navegador y puede usar sus propias cookies según su política"]
             ]
           }
