@@ -1,6 +1,7 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import "./landing.css";
+import { LEGAL } from "../lib/legal";
 
 const COVERS = {
   cafe: "/clips/cafe-madrid/cover.jpg",
@@ -74,22 +75,17 @@ function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <a href="#join" className="hidden px-3 py-3 text-[15px] font-medium hover:text-orange-dark sm:block">
-            Join the waitlist
-          </a>
-          <Cta to="/home">Play now</Cta>
-        </div>
+        <Cta to="/home">Play now</Cta>
       </div>
     </header>
   );
 }
 
-function Phone({ src, children, className = "" }: { src: string; children?: ReactNode; className?: string }) {
+function Phone({ src, children, className = "", eager = false }: { src: string; children?: ReactNode; className?: string; eager?: boolean }) {
   return (
     <div className={`relative mx-auto aspect-[9/18.5] w-full max-w-[290px] rounded-[44px] border-[10px] border-ink bg-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] ${className}`}>
       <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-ink">
-        <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={src} alt="" width={720} height={1280} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className="absolute inset-0 h-full w-full object-cover" />
         {children}
       </div>
     </div>
@@ -113,7 +109,7 @@ function DemoPhone() {
   const wrong = pick !== null && !right;
 
   return (
-    <Phone src={COVERS.cafe} className="float">
+    <Phone src={COVERS.cafe} className="float" eager>
       <div className="absolute inset-x-0 top-6 flex justify-center">
         <span className="rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur">Café in Madrid · Beginner</span>
       </div>
@@ -130,7 +126,7 @@ function DemoPhone() {
               type="button"
               onClick={() => setPick(o)}
               className={`min-h-11 rounded-full border-2 px-4 text-sm font-semibold transition-colors ${
-                pick === o ? (right ? "border-ink bg-mint" : "border-ink bg-lavender") : "border-line bg-snow hover:border-ink"
+                pick === o ? (right ? "border-ink bg-mint" : "border-orange bg-white") : "border-line bg-snow hover:border-ink"
               }`}
             >
               {o}
@@ -168,14 +164,14 @@ function Hero() {
         <div>
           <h1 className="text-[48px] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[88px]">Learn Spanish by saying it.</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-            Scroll real short videos. When one pauses, say the next word out loud. Get instant feedback and build confidence in 10 minutes a day.
+            Scroll short clips from TV shows and everyday life. When one pauses, say the next word or repeat the phrase out loud. Get instant feedback and build confidence in 10 minutes a day.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Cta to="/home" size="lg">
               Play the prototype
             </Cta>
-            <Cta href="#join" tone="outline" size="lg">
-              Join the waitlist
+            <Cta href="#how" tone="outline" size="lg">
+              See how it works
             </Cta>
           </div>
           <p className="mt-5 text-sm font-medium text-ink-soft">Free early prototype · Works in your phone browser · No sign-up needed</p>
@@ -227,11 +223,11 @@ function Showcase() {
         <div className="grid items-end gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <h2 className="text-[40px] font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">Learn with videos you'd scroll anyway.</h2>
-            <p className="mt-5 max-w-md text-lg md:text-xl">Real Spanish from creators, street scenes and everyday situations. Not textbook dialogues.</p>
+            <p className="mt-5 max-w-md text-lg md:text-xl">Real Spanish from TV shows and everyday situations. Not textbook dialogues.</p>
             <ol className="mt-8 space-y-4">
               {[
                 ["1", "Watch", "A short clip plays with subtitles in the languages you choose."],
-                ["2", "Say it", "The video pauses before a word. Speak it, or type it if you can't talk right now."],
+                ["2", "Say it", "The video pauses before a word. Say it, repeat the phrase, or type it if you can't talk right now."],
                 ["3", "Hear it", "Right answer? The clip keeps going and you hear the real word. Wrong? Hints and more tries."],
               ].map(([n, t, d]) => (
                 <li key={n} className="flex gap-4">
@@ -246,7 +242,7 @@ function Showcase() {
           </div>
           <div className="grid grid-cols-3 items-end gap-3 md:gap-6">
             <Phone src={COVERS.food} className="!border-[6px] !rounded-[28px] md:!border-[8px] md:!rounded-[36px] [&>div]:!rounded-[22px] md:[&>div]:!rounded-[28px]" />
-            <Phone src={COVERS.words} className="!border-[6px] !rounded-[28px] md:!border-[8px] md:!rounded-[36px] [&>div]:!rounded-[22px] md:[&>div]:!rounded-[28px] md:-translate-y-8" />
+            <Phone src={COVERS.words} className="!border-[6px] !rounded-[28px] md:!border-[8px] md:!rounded-[36px] [&>div]:!rounded-[22px] md:[&>div]:!rounded-[28px]" />
             <Phone src={COVERS.puppet} className="!border-[6px] !rounded-[28px] md:!border-[8px] md:!rounded-[36px] [&>div]:!rounded-[22px] md:[&>div]:!rounded-[28px]" />
           </div>
         </div>
@@ -257,23 +253,26 @@ function Showcase() {
 
 function Features() {
   const items = [
-    ["🎙️", "Speak, don't tap", "Answer with your voice. No mic or a noisy place? Type it instead.", "bg-mint"],
-    ["⏸️", "Smart pauses", "The video stops right before the word, so you see the context and fill the gap.", "bg-lime"],
-    ["🔁", "Retry any word", "Rewind four seconds, try again, or skip. You are never stuck.", "bg-sky"],
-    ["💬", "Subtitles your way", "Spanish, English, Ukrainian — pick any combination, even during playback.", "bg-lavender"],
-    ["✅", "Honest feedback", "We check what you actually said, forgive tiny slips and tell you when it's unclear.", "bg-white"],
-    ["📱", "Feels like a feed", "Swipe up for the next clip, double-tap to like. A habit that feels familiar.", "bg-white"],
+    // Перший елемент: шлях SVG-іконки 24×24 (обведення).
+    ["M9 3h6v12H9zM5 11a7 7 0 0 0 14 0M12 18v3", "Speak, don't tap", "Answer with your voice. No mic or a noisy place? Type it instead.", "bg-mint"],
+    ["M9 5v14M15 5v14", "Smart pauses", "The video stops right before the word, so you see the context and fill the gap.", "bg-lime"],
+    ["M3 12a9 9 0 1 0 3-6.7M3 4v5h5", "Retry any word", "Rewind four seconds, try again, or skip. You are never stuck.", "bg-sky"],
+    ["M3 5h18v14H3zM7 15h4M13 15h4M7 11h10", "Subtitles your way", "Spanish, English, Ukrainian — pick any combination, even during playback.", "bg-white"],
+    ["M5 12.5l4.5 4.5L19 7.5", "Honest feedback", "We check what you actually said, forgive tiny slips and tell you when it's unclear.", "bg-white"],
+    ["M7 2h10v20H7zM12 14V8M9 10.5 12 7.5l3 3", "Feels like a feed", "Swipe up for the next clip, double-tap to like. A habit that feels familiar.", "bg-white"],
   ];
   return (
-    <section id="features" className="bg-lilac px-3 py-4 md:px-6">
+    <section id="features" className="bg-snow px-3 py-4 md:px-6">
       <div className="mx-auto max-w-[1240px] px-2 py-14 md:py-24">
         <h2 className="mx-auto max-w-4xl text-center text-[40px] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[84px]">Built for speaking.</h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-lg md:text-xl">Everything in MovaQuest pushes you to produce the language, not just recognise it.</p>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(([icon, title, text, bg]) => (
             <li key={title} className={`rounded-[28px] p-7 ${bg}`}>
-              <span aria-hidden className="text-4xl">
-                {icon}
+              <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-white">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={icon} />
+                </svg>
               </span>
               <h3 className="mt-5 text-2xl font-extrabold leading-tight">{title}</h3>
               <p className="mt-2 text-[17px] leading-relaxed text-ink/80">{text}</p>
@@ -299,12 +298,12 @@ function Levels() {
     },
     {
       name: "Advanced",
-      bg: "bg-lavender",
+      bg: "bg-sky",
       points: ["Fast native speech", "Fill the gaps without help", "Humour, idioms and street talk"],
     },
   ];
   return (
-    <section id="levels" className="bg-snow px-5 py-16 md:px-10 md:py-28">
+    <section id="levels" className="bg-white px-5 py-16 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1240px] text-center">
         <h2 className="mx-auto max-w-4xl text-[40px] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[84px]">Spanish at your level.</h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-soft md:text-xl">Tell us your level and why you're going to Spain. We start from there.</p>
@@ -390,12 +389,12 @@ function Audience() {
 
 function Faq() {
   const qa = [
-    ["What is MovaQuest?", "A mobile-first web app where you scroll short vertical Spanish videos. At key moments the video pauses and you say the next word or answer a question. We check your answer and give instant feedback."],
+    ["What is MovaQuest?", "A mobile-first web app where you scroll short Spanish clips from TV shows and everyday life. At key moments the video pauses and you say the next word or answer a question. We check your answer and give instant feedback."],
     ["Which language can I learn?", "Spanish (Spain) for now. The interface works in English, Ukrainian and Spanish, and subtitles can show Spanish, English and Ukrainian together."],
     ["Do I need an account?", "No. You can start watching right away. Create an account only if you want to keep your progress, likes and saved videos."],
     ["What if I can't use my microphone?", "Type the answer instead. If the microphone is blocked in your browser, typing turns on automatically. You can also skip any word."],
     ["How do you check my pronunciation?", "We transcribe what you said and compare it to the expected word, forgiving tiny slips. If it's unclear or silent, we simply ask you to try again and it doesn't count as a miss."],
-    ["Is it free?", "The early prototype is free to play. Pricing for the full version isn't decided yet and we'll share it before launch."],
+    ["Is it free?", "Yes, the basic version is free with ads. A $15 monthly subscription will unlock the full app without ads. The early prototype is free for everyone."],
   ];
   return (
     <section id="faq" className="px-5 py-16 md:px-10 md:py-28">
@@ -419,76 +418,22 @@ function Faq() {
   );
 }
 
-type FormState = "idle" | "error" | "success";
-
-function Waitlist() {
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<FormState>("idle");
-
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) setState("success");
-    else setState("error");
-  }
-
-  if (state === "success") {
-    return (
-      <div role="status" className="mx-auto flex max-w-xl items-center justify-center gap-3 rounded-full bg-white px-6 py-4 text-ink">
-        <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-mint font-extrabold">
-          ✓
-        </span>
-        <p className="text-lg font-bold">You're on the list. Thank you!</p>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={submit} noValidate className="mx-auto w-full max-w-xl">
-      <label htmlFor="email" className="sr-only">
-        Email address
-      </label>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (state === "error") setState("idle");
-          }}
-          placeholder="your@email.com"
-          autoComplete="email"
-          aria-invalid={state === "error"}
-          aria-describedby={state === "error" ? "email-err" : undefined}
-          className={`min-h-14 flex-1 rounded-full border-2 bg-white px-6 text-lg text-ink placeholder:text-ink-soft/70 focus:outline-4 focus:outline-offset-2 focus:outline-orange ${state === "error" ? "border-red-600" : "border-transparent"}`}
-        />
-        <button type="submit" className="min-h-14 rounded-full bg-ink px-8 text-lg font-semibold text-white transition-colors hover:bg-ink-soft focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white">
-          Notify me
-        </button>
-      </div>
-      {state === "error" && (
-        <p id="email-err" role="alert" className="mt-3 inline-block rounded-full bg-white px-4 py-1 text-sm font-semibold text-red-700">
-          That email doesn't look right. Check it and try again.
-        </p>
-      )}
-    </form>
-  );
-}
-
 function FinalCTA() {
   return (
     <section id="join" className="px-3 pb-4 md:px-6 md:pb-8">
       <div className="mx-auto max-w-[1360px] rounded-[32px] bg-orange px-6 py-16 text-center md:rounded-[48px] md:py-24">
         <h2 className="mx-auto max-w-4xl text-[40px] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[84px]">Try the fastest way to start speaking.</h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg md:text-xl">Leave your email and we'll tell you when the next version is ready. No spam, only updates that matter.</p>
+        <p className="mx-auto mt-5 max-w-xl text-lg md:text-xl">Open the prototype in your phone browser. No download, no sign-up.</p>
         <div className="mt-8">
-          <Waitlist />
+          <Cta to="/home" tone="dark" size="lg">
+            Play the prototype
+          </Cta>
         </div>
         <p className="mt-6 text-[15px] font-medium">
-          Or jump straight in:{" "}
-          <Link to="/home" className="inline-block py-2 font-bold underline underline-offset-4">
-            play the prototype
-          </Link>
+          Questions or ideas? Write to{" "}
+          <a href={`mailto:${LEGAL.email}`} className="inline-block py-2 font-bold underline underline-offset-4">
+            {LEGAL.email}
+          </a>
         </p>
       </div>
     </section>
@@ -503,11 +448,14 @@ function Footer() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-1">
           <a href="#how" className="py-2 text-white/80 hover:text-orange">How it works</a>
           <a href="#faq" className="py-2 text-white/80 hover:text-orange">FAQ</a>
-          <a href="mailto:hello@movaquest.example" className="py-2 text-white/80 hover:text-orange">Contact</a>
+          <a href={`mailto:${LEGAL.email}`} className="py-2 text-white/80 hover:text-orange">Contact</a>
           <Link to="/home" className="py-2 text-white/80 hover:text-orange">Play the prototype</Link>
           <Link to="/privacy" className="py-2 text-white/80 hover:text-orange">Privacy</Link>
         </nav>
-        <p className="text-sm text-white/60">© 2026 MovaQuest team</p>
+        <p className="text-sm text-white/60">
+          © 2026 MovaQuest is operated by {LEGAL.controller}.{" "}
+          <a href={`mailto:${LEGAL.email}`} className="hover:text-orange">{LEGAL.email}</a>
+        </p>
       </div>
     </footer>
   );

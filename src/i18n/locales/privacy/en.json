@@ -22,7 +22,7 @@
             "You can watch and answer without an account. Guests don't give us a name or email; their settings and unfinished lessons stay in the browser.",
             "Your voice is recorded only during a pause, while you answer, and only to recognise the word. The recording goes to our server and to the Deepgram speech service. We never use it for advertising.",
             "If you create an account, we store your email, name, settings and learning progress so it is available on every device.",
-            "We don't sell personal data and we don't show ads."
+            "We don't sell personal data. There are no ads in the app yet; if we add ads or a paid subscription, we will update this policy first."
           ]
         }
       ]
@@ -123,7 +123,7 @@
               ["Vercel Inc. (USA)", "web app hosting, request proxy", "technical data; all API requests pass through it"],
               ["Render Services, Inc. (USA)", "server and database hosting", "account, profile, progress data and comments"],
               ["Deepgram, Inc. (USA)", "speech recognition", "answer audio and the expected words"],
-              ["Google LLC / Google Ireland Ltd.", "Sign in with Google, Google Analytics, Google Fonts on the home page", "your Google profile data (if you choose it), analytics events, IP address when fonts load"],
+              ["Google LLC / Google Ireland Ltd.", "Sign in with Google, Google Analytics, Google Fonts", "your Google profile data (if you choose it), analytics events, IP address when fonts load"],
               ["TikTok (ByteDance)", "embedded player for some lessons", "when you open such a lesson, TikTok receives your IP and browser data and may set its own cookies under its own policy"]
             ]
           }

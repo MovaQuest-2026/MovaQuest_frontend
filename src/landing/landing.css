@@ -101,6 +101,10 @@
     display: block;
   }
 
+  .landing-root :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
   .landing-root summary {
     list-style: none;
   }
