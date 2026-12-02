@@ -5,6 +5,7 @@ import { trackMicDenied, trackMicPermission } from '../../api/analytics'
 import { evaluateAnswer, SpeechError } from '../../api/evaluateAnswer'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { useUserStore, type SpeakMode } from '../../store/useUserStore'
+import type { Verdict } from '../../lib/matchAnswer'
 import { isMicAlreadyAllowed } from '../speech/microphone'
 import { useSpeechCapture } from '../speech/useSpeechCapture'
 
@@ -30,13 +31,14 @@ interface MicButtonProps {
   start?: ReactNode
   end?: ReactNode
   onDenied?: () => void
+  onVerdict?: (verdict: Verdict, heard: string) => void
   /** Гостю голос недоступний (потрібна сесія): панель переходить на ввід текстом. */
   onSignInRequired?: () => void
 }
 
 // tap: дотик починає запис, повторний дотик або 1.5 с тиші зупиняє.
 // hold: натиснув — запис, відпустив — перевірка; тиша запис не зупиняє.
-export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, start, end, onDenied, onSignInRequired }: MicButtonProps) {
+export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, start, end, onDenied, onVerdict, onSignInRequired }: MicButtonProps) {
   const { t } = useTranslation()
   const capture = useSpeechCapture()
   const [evaluating, setEvaluating] = useState(false)
@@ -48,6 +50,11 @@ export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, 
   const hold = mode === 'hold'
   const pressedAt = useRef<number | null>(null)
   const [tooShort, setTooShort] = useState(false)
+  const active = useRef(true)
+  useEffect(() => {
+    active.current = true
+    return () => { active.current = false }
+  }, [])
 
   const denied = capture.state === 'denied' || capture.state === 'unsupported'
   const uiState: MicUiState = evaluating
@@ -64,7 +71,7 @@ export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, 
 
   useEffect(() => {
     if (capture.state === 'recording') {
-      dispatch({ type: 'START_LISTENING' })
+      if (!onVerdict) dispatch({ type: 'START_LISTENING' })
       if (!grantedReported.current) {
         grantedReported.current = true
         trackMicPermission(true)
@@ -79,25 +86,29 @@ export function MicButton({ lessonId, gapId, mode = 'tap', disabled, autoStart, 
         onDenied?.()
       }
     }
-  }, [capture.state, denied, dispatch, setMicPermission, onDenied, lessonId, gapId])
+  }, [capture.state, denied, dispatch, setMicPermission, onDenied, onVerdict, lessonId, gapId])
 
   const record = async () => {
     setFailed(false)
     const blob = await capture.start({ autoStop: !hold })
+    if (onVerdict && !active.current) return
     if (!blob) {
-      dispatch({ type: 'CANCEL_LISTENING' })
+      if (!onVerdict) dispatch({ type: 'CANCEL_LISTENING' })
       return
     }
     setMicPermission('granted')
-    dispatch({ type: 'STOP_LISTENING' })
+    if (!onVerdict) dispatch({ type: 'STOP_LISTENING' })
     setEvaluating(true)
     try {
       const result = await evaluateAnswer(lessonId, gapId, blob)
-      dispatch({ type: 'RESULT', verdict: result.verdict, heard: result.transcript, source: 'voice' })
+      if (onVerdict && !active.current) return
+      if (onVerdict) onVerdict(result.verdict, result.transcript)
+      else dispatch({ type: 'RESULT', verdict: result.verdict, heard: result.transcript, source: 'voice' })
     } catch (err) {
+      if (onVerdict && !active.current) return
       if (err instanceof SpeechError && err.code === 'signInRequired') onSignInRequired?.()
       setFailed(true)
-      dispatch({ type: 'CANCEL_LISTENING' })
+      if (!onVerdict) dispatch({ type: 'CANCEL_LISTENING' })
     } finally {
       setEvaluating(false)
     }

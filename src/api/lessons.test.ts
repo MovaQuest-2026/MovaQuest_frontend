@@ -1,7 +1,18 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { normalize } from '../lib/matchAnswer'
 import { getLesson } from './getLesson'
-import { getLatestLessonId, getLessons, sortByAddedAt } from './getLessons'
+import { getLatestLessonId, getLessons, resetLessonsCache, sortByAddedAt } from './getLessons'
+
+beforeEach(() => {
+  resetLessonsCache()
+  vi.stubEnv('VITE_MOCK_LESSONS', 'true')
+})
+
+afterEach(() => {
+  resetLessonsCache()
+  vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
+})
 
 const PLAYABLE = [
   'breaking-bad',
@@ -70,5 +81,112 @@ describe('lessons api', () => {
 
   it('rejects an unknown lesson id', async () => {
     await expect(getLesson('nope')).rejects.toThrow('Unknown lesson: nope')
+  })
+})
+
+const backendLesson = {
+  id: 'breaking-bad',
+  title: { es: 'Título', en: 'Title', uk: 'Назва' },
+  description: { es: 'Descripción', en: 'Description', uk: 'Опис' },
+  level: 'A2',
+  durationSec: 30,
+  cover: '/clips/breaking-bad/cover.jpg',
+  addedAt: '2026-01-01',
+  pinned: false,
+  comingSoon: false,
+  videoUrl: '/api/v1/content/videos/breaking-bad.mp4',
+}
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
+
+describe('backend lesson catalog', () => {
+  beforeEach(() => vi.stubEnv('VITE_MOCK_LESSONS', 'false'))
+
+  it('maps every entry, preserves cover paths, and sorts pinned first and undated last', async () => {
+    const fetch = vi.fn().mockResolvedValue(json([
+      { ...backendLesson, id: 'undated', durationSec: null, addedAt: null, videoUrl: null, cover: null },
+      backendLesson,
+      { ...backendLesson, id: 'new', addedAt: '2026-02-01' },
+      { ...backendLesson, id: 'pinned', pinned: true },
+      { ...backendLesson, id: 'soon', comingSoon: true, addedAt: '2026-02-01' },
+    ]))
+    vi.stubGlobal('fetch', fetch)
+
+    const list = await getLessons()
+    expect(list.map((l) => l.id)).toEqual(['pinned', 'new', 'soon', 'breaking-bad', 'undated'])
+    expect(list[3]).toEqual(backendLesson)
+    expect(list[4]).toEqual({
+      ...backendLesson,
+      id: 'undated',
+      durationSec: undefined,
+      addedAt: undefined,
+      videoUrl: undefined,
+      cover: '',
+    })
+    expect(fetch).toHaveBeenCalledWith('/api/v1/content/lessons', expect.objectContaining({
+      method: 'GET', credentials: 'same-origin',
+    }))
+    expect(await getLatestLessonId()).toBe('pinned')
+  })
+
+  it('shares in-flight and resolved catalog requests', async () => {
+    let respond!: (response: Response) => void
+    const fetch = vi.fn(() => new Promise<Response>((resolve) => { respond = resolve }))
+    vi.stubGlobal('fetch', fetch)
+
+    const first = getLessons()
+    expect(getLessons()).toBe(first)
+    respond(json([backendLesson]))
+    expect(await first).toEqual([backendLesson])
+    expect(getLessons()).toBe(first)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('overrides file video URLs while keeping the local lesson data unchanged', async () => {
+    vi.stubEnv('VITE_MOCK_LESSONS', 'true')
+    const bundled = await getLesson('breaking-bad')
+    vi.stubEnv('VITE_MOCK_LESSONS', 'false')
+    const fetch = vi.fn().mockResolvedValue(json([backendLesson]))
+    vi.stubGlobal('fetch', fetch)
+
+    expect(await getLesson('breaking-bad')).toEqual({
+      ...bundled,
+      video: { ...bundled.video, src: backendLesson.videoUrl },
+    })
+    vi.stubEnv('VITE_MOCK_LESSONS', 'true')
+    expect(await getLesson('breaking-bad')).toEqual(bundled)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(['missing entry', 'null video URL'])('keeps the bundled video with %s', async (scenario) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json([
+      { ...backendLesson, id: scenario === 'missing entry' ? 'other' : 'breaking-bad', videoUrl: null },
+    ])))
+    const lesson = await getLesson('breaking-bad')
+    expect(lesson.video).toEqual({ type: 'file', src: '/clips/breaking-bad/video.mp4' })
+  })
+
+  it.each(['network', '404', '500', '503', 'invalid JSON', 'empty'])('falls back after %s and retries later', async (failure) => {
+    const fetch = vi.fn()
+    if (failure === 'network') fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    else if (failure === 'invalid JSON') fetch.mockResolvedValueOnce(new Response('invalid JSON'))
+    else if (failure === 'empty') fetch.mockResolvedValueOnce(json([]))
+    else fetch.mockResolvedValueOnce(json({ detail: 'Unavailable' }, Number(failure)))
+    fetch.mockResolvedValueOnce(json([backendLesson]))
+    vi.stubGlobal('fetch', fetch)
+
+    const list = await getLessons()
+    expect(list.map((l) => l.id)).toEqual([...PLAYABLE, 'tiktok-street'])
+    expect(await getLessons()).toEqual([backendLesson])
+    expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('reads the mock switch at call time even with a cached backend catalog', async () => {
+    const fetch = vi.fn().mockResolvedValue(json([backendLesson]))
+    vi.stubGlobal('fetch', fetch)
+    await getLessons()
+    vi.stubEnv('VITE_MOCK_LESSONS', 'true')
+    expect((await getLessons()).map((l) => l.id)).toEqual([...PLAYABLE, 'tiktok-street'])
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 })

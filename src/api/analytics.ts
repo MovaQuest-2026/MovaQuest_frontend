@@ -244,6 +244,14 @@ export function trackMicDenied(lessonId: string, gapId: string) {
   capture('mic_denied', { lessonId, gapId })
 }
 
+export function trackReviewShown(lessonId: string, gapId: string) {
+  capture('review_shown', { lessonId, gapId })
+}
+
+export function trackReviewAnswered(result: 'correct' | 'wrong' | 'skipped', lessonId: string, gapId: string) {
+  capture('review_answered', { result, lessonId, gapId })
+}
+
 export function trackSpeakModeChosen(mode: 'tap' | 'hold', source: 'dialog' | 'profile') {
   capture('speak_mode_chosen', { mode, source })
 }
