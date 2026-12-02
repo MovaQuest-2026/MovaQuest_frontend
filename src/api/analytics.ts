@@ -2,9 +2,10 @@ import type { PostHog } from 'posthog-js'
 import { useUserStore } from '../store/useUserStore'
 import type { Verdict } from '../lib/matchAnswer'
 import type { Outcome } from '../types/lesson'
+import { apiFetch } from './http'
 
 const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined
-// Google Analytics 4: Measurement ID виду G-XXXXXXXXXX. Без нього gtag.js не вантажиться.
+// Google Analytics 4: Measurement ID G-XXXXXXXXXX. Без нього або без згоди gtag.js не вантажиться.
 const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined
 const POSTHOG_HOST =
   (import.meta.env.VITE_POSTHOG_HOST as string | undefined) ??
@@ -42,14 +43,41 @@ declare global {
   }
 }
 
-// gtag.js вставляється скриптом лише коли є Measurement ID. До завантаження події лежать у dataLayer.
-// Перегляди сторінок SPA рахує сам GA4 (Enhanced measurement → «Page changes based on browser history events»).
-let gtagReady = false
+// --- Згода (consent_granted). null — ще не питали. До true нічого не вантажимо й не шлемо. ---
+const CONSENT_KEY = 'mq-analytics-consent'
 
-function getGtag(): Gtag | null {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') return null
-  if (!gtagReady) {
-    gtagReady = true
+export function getAnalyticsConsent(): boolean | null {
+  try {
+    const v = localStorage.getItem(CONSENT_KEY)
+    return v === null ? null : v === 'true'
+  } catch {
+    return null
+  }
+}
+
+export function setAnalyticsConsent(granted: boolean) {
+  try {
+    localStorage.setItem(CONSENT_KEY, String(granted))
+  } catch {
+    // Без localStorage згода живе лише до перезавантаження: банер покажеться знову.
+  }
+  if (granted) {
+    initializeGA4()
+    trackPageView(window.location.pathname) // перший page_view одразу після згоди
+  }
+}
+
+// --- GA4: gtag.js вантажиться динамічно лише після згоди, idempotent. ---
+let initialized = false
+
+export function isAnalyticsInitialized(): boolean {
+  return initialized
+}
+
+export function initializeGA4() {
+  if (initialized || !GA_MEASUREMENT_ID || typeof document === 'undefined' || getAnalyticsConsent() !== true) return
+  try {
+    initialized = true
     window.dataLayer = window.dataLayer ?? []
     window.gtag = function gtag() {
       // gtag.js чекає саме об'єкт arguments, а не масив.
@@ -57,31 +85,139 @@ function getGtag(): Gtag | null {
       window.dataLayer!.push(arguments)
     }
     window.gtag('js', new Date())
-    window.gtag('config', GA_MEASUREMENT_ID)
-    const script = document.createElement('script')
-    script.async = true
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`
-    document.head.appendChild(script)
+    // SPA: page_view шлемо вручну (trackPageView).
+    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false })
+    if (!document.getElementById('ga4-script')) {
+      const script = document.createElement('script')
+      script.id = 'ga4-script'
+      script.async = true
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`
+      document.head.appendChild(script)
+    }
+  } catch {
+    // GA4 не має ламати застосунок.
   }
-  return window.gtag ?? null
 }
 
-// Вмикає GA4 під час запуску, щоб перегляди сторінок рахувались і без подій уроку.
+// Під час запуску: зберігаємо UTM і, якщо згода вже є, вмикаємо GA4.
 export function initAnalytics() {
-  getGtag()
+  captureUtm()
+  initializeGA4()
 }
 
-// Усі події йдуть тільки через функції нижче: ідентифікатори, без текстів і аудіо.
-function capture(event: string, properties: EventProps = {}) {
-  if (!POSTHOG_KEY && !GA_MEASUREMENT_ID) return
-  const { interfaceLanguage, level } = useUserStore.getState()
-  const props = { interfaceLanguage, userLevel: level, ...properties }
-  getGtag()?.('event', event, props)
-  if (POSTHOG_KEY) void getClient().then((posthog) => posthog?.capture(event, props))
+// --- UTM: first-touch, переживає перезапуск (localStorage). Це не персональні дані, тож зберігаємо й без згоди. ---
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const
+const UTM_STORAGE_KEY = 'mq-first-touch-utm'
+
+function captureUtm() {
+  try {
+    if (localStorage.getItem(UTM_STORAGE_KEY)) return
+    const q = new URLSearchParams(window.location.search)
+    const utm: Record<string, string> = {}
+    for (const k of UTM_KEYS) {
+      const v = q.get(k)
+      if (v) utm[k] = v.slice(0, 100)
+    }
+    if (Object.keys(utm).length > 0) localStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(utm))
+  } catch {
+    // Приватний режим: без first-touch.
+  }
 }
+
+export function getFirstTouchUtm(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(UTM_STORAGE_KEY) ?? '{}') as Record<string, string>
+  } catch {
+    return {}
+  }
+}
+
+// --- Параметри ---
+// Ніколи не передаємо: email, username, токени, паролі, аудіо, транскрипт.
+const FORBIDDEN_PARAM = /email|user_?name|token|password|audio|transcript/i
+
+function deviceParams(): EventProps {
+  const ua = navigator.userAgent
+  const browser = /edg\//i.test(ua) ? 'edge' : /firefox/i.test(ua) ? 'firefox' : /chrome|crios/i.test(ua) ? 'chrome' : /safari/i.test(ua) ? 'safari' : 'other'
+  return {
+    device_type: /mobi|android|iphone/i.test(ua) ? 'mobile' : 'desktop',
+    browser,
+    platform: 'web',
+    app_version: (import.meta.env.VITE_APP_VERSION as string | undefined) ?? '0.0.0',
+    ui_language: useUserStore.getState().interfaceLanguage,
+  }
+}
+
+function sanitize(params: EventProps): EventProps {
+  const out: EventProps = {}
+  for (const [k, v] of Object.entries(params)) {
+    if (FORBIDDEN_PARAM.test(k)) continue
+    if (v === null || ['string', 'number', 'boolean'].includes(typeof v)) out[k] = typeof v === 'string' ? v.slice(0, 100) : v
+  }
+  return out
+}
+
+// Продуктові події в бекенд (повна аналітика, retention, first-touch). Контракт ендпоінта: див. нотатку в README/PR.
+function sendToBackend(event: string, params: EventProps) {
+  apiFetch('/marketing/events', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, params, utm: getFirstTouchUtm(), path: window.location.pathname, ts: new Date().toISOString() }),
+  }).catch(() => {})
+}
+
+export function trackEvent(event: string, params: EventProps = {}) {
+  if (getAnalyticsConsent() !== true) return
+  try {
+    const props = sanitize({ ...deviceParams(), ...params })
+    if (initialized) window.gtag?.('event', event, props)
+    sendToBackend(event, props)
+    if (POSTHOG_KEY) void getClient().then((posthog) => posthog?.capture(event, props))
+  } catch {
+    // Помилка аналітики не блокує основний потік.
+  }
+}
+
+let lastPagePath: string | null = null
+
+// Не дублює: той самий шлях підряд ігнорується. Перший page_view іде після згоди (initialized).
+export function trackPageView(path: string) {
+  if (!initialized || path === lastPagePath) return
+  lastPagePath = path
+  try {
+    window.gtag?.('event', 'page_view', {
+      page_path: path,
+      page_location: window.location.origin + path,
+      page_title: document.title,
+    })
+  } catch {
+    // ignore
+  }
+}
+
+function capture(event: string, properties: EventProps = {}) {
+  trackEvent(event, { userLevel: useUserStore.getState().level, ...properties })
+}
+
+export function trackFirstPhraseRepeated(lessonId: string, attempts: number, correct: boolean) {
+  const KEY = 'mq-first-phrase-sent'
+  try {
+    if (localStorage.getItem(KEY)) return
+    localStorage.setItem(KEY, '1')
+  } catch {
+    return
+  }
+  trackEvent('first_phrase_repeated', { lesson_id: lessonId, attempts, correct })
+}
+
+export const trackMicPermission = (granted: boolean) => trackEvent(granted ? 'mic_permission_granted' : 'mic_permission_denied')
+export const trackSignUp = () => trackEvent('sign_up')
+export const trackPaywallViewed = (plan?: string) => trackEvent('paywall_viewed', plan ? { plan } : {})
+export const trackPurchaseClick = (plan: string, value?: number, currency?: string) =>
+  trackEvent('purchase_click', { plan, ...(value !== undefined && { value }), ...(currency && { currency }) })
 
 export function trackLessonStarted(lessonId: string) {
-  capture('lesson_started', { lessonId })
+  trackEvent('video_start', { lesson_id: lessonId })
 }
 
 export function trackGapReached(lessonId: string, gapId: string) {
@@ -98,6 +234,10 @@ export function trackHintShown(lessonId: string, gapId: string) {
 
 export function trackGapResolved(lessonId: string, gapId: string, resolution: 'correct' | 'revealed' | 'skipped' | 'passed', attempts: number) {
   capture('gap_resolved', { lessonId, gapId, resolution, attempts })
+  if (resolution !== 'passed') {
+    trackEvent('phrase_result', { lesson_id: lessonId, attempts, correct: resolution === 'correct' })
+    if (resolution === 'correct') trackFirstPhraseRepeated(lessonId, attempts, true)
+  }
 }
 
 export function trackMicDenied(lessonId: string, gapId: string) {
@@ -137,5 +277,5 @@ export function trackCommentPosted(lessonId: string) {
 }
 
 export function trackLessonShared(lessonId: string, method: 'native' | 'copy') {
-  capture('lesson_shared', { lessonId, method })
+  trackEvent('share', { lesson_id: lessonId, method })
 }

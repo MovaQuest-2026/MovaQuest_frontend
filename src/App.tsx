@@ -1,10 +1,12 @@
-import { Suspense, lazy, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useBackendSession, useGoogleErrorReturn } from './features/account/useBackendSession'
 import { useOnboardingCheck } from './features/account/useOnboardingCheck'
 import { useProfileSync } from './features/account/useProfileSync'
 import { useProgressSync } from './features/account/useProgressSync'
 import { useReactionsSync } from './features/account/useReactionsSync'
+import { ConsentBanner } from './components/ConsentBanner'
+import { initializeGA4, trackPageView } from './api/analytics'
 import { useUserStore } from './store/useUserStore'
 import { useSyncLanguage } from './i18n/useSyncLanguage'
 import { useSyncTheme } from './lib/useSyncTheme'
@@ -34,6 +36,15 @@ function FinishOnboarding({ children }: { children: ReactNode }) {
   return pending ? <Navigate to="/onboarding" replace state={{ from: pathname + search }} /> : children
 }
 
+// page_view при зміні route (дубль ігнорує trackPageView). До згоди GA4 не готовий, тож нічого не йде.
+function usePageViews() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    initializeGA4()
+    trackPageView(pathname)
+  }, [pathname])
+}
+
 const app = (page: ReactNode) => <FinishOnboarding>{page}</FinishOnboarding>
 
 function App() {
@@ -45,7 +56,9 @@ function App() {
   useOnboardingCheck()
   useBackendSession()
   useGoogleErrorReturn()
+  usePageViews()
   return (
+    <>
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/auth" element={<AuthPage />} />
@@ -83,6 +96,8 @@ function App() {
       />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <ConsentBanner />
+    </>
   )
 }
 

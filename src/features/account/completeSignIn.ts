@@ -1,5 +1,6 @@
 import type { NavigateFunction } from 'react-router-dom'
 import { getProfile } from '../../api/profile'
+import { trackSignUp } from '../../api/analytics'
 import { useUserStore } from '../../store/useUserStore'
 import type { Account } from '../../types/account'
 import { applyProfile } from './applyProfile'
@@ -23,6 +24,7 @@ export async function completeSignIn(account: Account, returnTo: string, navigat
   }
   if (!profile) {
     // Незавершений онбординг відкриється знову, навіть якщо зараз його закрити (див. App).
+    trackSignUp() // акаунт є, профілю ще немає: реєстрація або перший вхід через Google
     user.setOnboardingPending(true)
     navigate('/onboarding', { replace: true, state: { from: returnTo } })
     return

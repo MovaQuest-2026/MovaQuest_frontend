@@ -381,5 +381,12 @@
   "legal": {
     "link": "Política de privacidad",
     "agree": "Al continuar, aceptas nuestra <link>Política de privacidad</link>."
+  },
+  "consent": {
+    "title": "Analítica",
+    "body": "Usamos Google Analytics para entender cómo se usa la app. No se envía nada hasta que aceptes.",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "privacy": "Política de privacidad"
   }
 }
