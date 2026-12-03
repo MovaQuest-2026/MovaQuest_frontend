@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+# Особисті й службові сторінки: нічого індексувати. /api/ не закриваємо: Googlebot бере з нього каталог, щоб відрендерити сторінки.
+Disallow: /auth
+Disallow: /onboarding
+Disallow: /profile
+Disallow: /review
+Disallow: /prototype
+
+Sitemap: https://movaquest.biz.ua/sitemap.xml
