@@ -157,12 +157,60 @@ function sanitize(params: EventProps): EventProps {
   return out
 }
 
-// Продуктові події в бекенд (повна аналітика, retention, first-touch). Контракт ендпоінта: див. нотатку в README/PR.
-function sendToBackend(event: string, params: EventProps) {
+// Словник MarketingEventName бекенду: інші події він відхиляє (422), тож їх шлемо лише в GA4/PostHog.
+const BACKEND_EVENT_NAMES: Record<string, string> = { video_start: 'first_video_start', sign_up: 'signup_completed' }
+const BACKEND_EVENTS = new Set([
+  'landing_view', 'first_video_start', 'mic_permission_requested', 'mic_permission_granted', 'mic_permission_denied',
+  'first_phrase_repeated', 'phrase_result', 'videos_watched_5', 'silent_mode_used', 'session_end',
+  'signup_completed', 'feedback_submitted', 'paywall_viewed', 'purchase_click', 'gap_reached',
+])
+const BACKEND_TOP_LEVEL = new Set(['device_type', 'browser', 'ui_language'])
+const SESSION_KEY = 'mq-analytics-session'
+
+function sessionId(): string {
+  try {
+    let id = sessionStorage.getItem(SESSION_KEY)
+    if (!id) sessionStorage.setItem(SESSION_KEY, (id = crypto.randomUUID()))
+    return id
+  } catch {
+    return (sessionIdFallback ??= crypto.randomUUID())
+  }
+}
+let sessionIdFallback: string | undefined
+
+const snakeCase = (k: string) => k.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase())
+
+export function toBackendEvent(event: string, props: EventProps) {
+  const top: EventProps = {}
+  const properties: EventProps = {}
+  for (const [k, v] of Object.entries(props)) (BACKEND_TOP_LEVEL.has(k) ? top : properties)[snakeCase(k)] = v
+  const utm = getFirstTouchUtm()
+  return {
+    event_name: BACKEND_EVENT_NAMES[event] ?? event,
+    visitor_id: useUserStore.getState().userId,
+    session_id: sessionId(),
+    client_event_id: crypto.randomUUID(),
+    page_path: window.location.pathname,
+    referrer_url: document.referrer || null,
+    utm_source: utm.utm_source ?? null,
+    utm_medium: utm.utm_medium ?? null,
+    utm_campaign: utm.utm_campaign ?? null,
+    utm_content: utm.utm_content ?? null,
+    ...top,
+    in_app_browser: /FBAN|FBAV|Instagram|Barcelona|Threads|musical_ly|TikTok|Line\/|; wv\)/i.test(navigator.userAgent),
+    consent_granted: true, // викликається лише після перевірки згоди в trackEvent
+    properties,
+  }
+}
+
+// Продуктові події в бекенд (SQLAdmin), окремо від GA4. Відповідь: 204.
+function sendToBackend(event: string, props: EventProps) {
+  const body = toBackendEvent(event, props)
+  if (!BACKEND_EVENTS.has(body.event_name)) return
   apiFetch('/marketing/events', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event, params, utm: getFirstTouchUtm(), path: window.location.pathname, ts: new Date().toISOString() }),
+    body: JSON.stringify(body),
   }).catch(() => {})
 }
 
