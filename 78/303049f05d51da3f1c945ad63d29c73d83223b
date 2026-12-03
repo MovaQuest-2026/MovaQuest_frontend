@@ -1,0 +1,32 @@
+vercel.json
+  s_0003ad8dab56a6::t_823019d62c9c51 2-17
+public/robots.txt
+  s_0003ad8dab56a6::t_823019d62c9c51 1-10
+public/sitemap.xml
+  s_0003ad8dab56a6::t_823019d62c9c51 1-6
+public/.well-known/security.txt
+  s_0003ad8dab56a6::t_823019d62c9c51 1-4
+index.html
+  s_0003ad8dab56a6::t_823019d62c9c51 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "78303049f05d51da3f1c945ad63d29c73d83223b",
+  "prompts": {},
+  "humans": {
+    "h_dfa0da26a12699": {
+      "author": "Vindener <vindener12@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_0003ad8dab56a6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7df354ec-50db-41ed-9a50-8fc6a3a9436a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
