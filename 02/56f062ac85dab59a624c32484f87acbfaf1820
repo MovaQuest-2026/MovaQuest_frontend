@@ -1,0 +1,23 @@
+src/api/getLesson.ts
+  s_8bf749f267a132::t_639c3c9b211184 18-23
+src/api/lessons.test.ts
+  s_8bf749f267a132::t_639c3c9b211184 166-175
+CLAUDE.md
+  s_8bf749f267a132::t_194ff82d7c3dce 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0256f062ac85dab59a624c32484f87acbfaf1820",
+  "prompts": {},
+  "sessions": {
+    "s_8bf749f267a132": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6273151c-c582-408b-9693-87ac77b79610",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
