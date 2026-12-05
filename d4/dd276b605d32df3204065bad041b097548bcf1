@@ -1,0 +1,25 @@
+src/features/player/video/preloadVideo.ts
+  s_8bf749f267a132::t_6bdbb6f1544a47 1-6,8-39,48-52
+  s_8bf749f267a132::t_5ce9ff913dd353 7,40-47
+src/pages/LessonPlayerPage.tsx
+  s_8bf749f267a132::t_08eef5ed52b4fe 425
+  s_8bf749f267a132::t_5ce9ff913dd353 21,136,138-141
+CLAUDE.md
+  s_8bf749f267a132::t_fb6995f39a0c92 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d4dd276b605d32df3204065bad041b097548bcf1",
+  "prompts": {},
+  "sessions": {
+    "s_8bf749f267a132": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6273151c-c582-408b-9693-87ac77b79610",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
