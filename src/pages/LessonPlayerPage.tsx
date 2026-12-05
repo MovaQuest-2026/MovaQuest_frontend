@@ -18,6 +18,7 @@ import { useFeedGestures } from '../features/player/useFeedGestures'
 import { useLessonFeed, type FeedDirection } from '../features/player/useLessonFeed'
 import { supportsPlaybackRate } from '../features/player/video/source'
 import { VideoSurface } from '../features/player/video/VideoSurface'
+import { firstFrame, preloadVideo } from '../features/player/video/preloadVideo'
 import type { VideoHandle } from '../features/player/video/types'
 import { DevSpeechPanel } from '../features/speech/DevSpeechPanel'
 import { usePlayerStore } from '../store/usePlayerStore'
@@ -132,8 +133,12 @@ export function LessonPlayerPage() {
     prefetchLessonStats(feed.next)
     prefetchLessonStats(feed.prev)
     // Сам урок і обкладинку сусідів теж: після свайпу нічого не чекаємо.
+    // Наступне відео ще й починаємо завантажувати, а його перший кадр стає обкладинкою.
     for (const id of [feed.next, feed.prev]) {
-      if (id) getLesson(id).then((l) => { new Image().src = l.cover }).catch(() => {})
+      if (id) getLesson(id).then((l) => {
+        if (l.video.type === 'file' && id === feed.next) preloadVideo(l.video.src)
+        else new Image().src = l.cover
+      }).catch(() => {})
     }
   }, [lessonId, feed.next, feed.prev])
   // Поки відкриті коментарі, відео стоїть (інакше пауза для відповіді сховається під шторкою).
@@ -417,7 +422,7 @@ export function LessonPlayerPage() {
       <main
         key={lesson.id}
         ref={mainRef}
-        style={{ '--cover': `url("${lesson.cover}")` } as CSSProperties}
+        style={{ '--cover': `url("${(lesson.video.type === 'file' && firstFrame(lesson.video.src)) || lesson.cover}")` } as CSSProperties}
         className={`player player--with-tabbar${motionClass}`}
         {...gestures}
         onAnimationEnd={(e) => {
