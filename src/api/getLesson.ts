@@ -15,7 +15,12 @@ async function loadBundledLesson(lessonId: string): Promise<Lesson> {
 }
 
 async function loadBackendLesson(lessonId: string): Promise<Lesson> {
-  const lesson = await apiFetch<Lesson & { videoUrl?: string | null }>(`/content/lessons/${encodeURIComponent(lessonId)}`)
+  const remote = await apiFetch<Partial<Lesson> & { videoUrl?: string | null }>(`/content/lessons/${encodeURIComponent(lessonId)}`)
+  // shortcut: для старих уроків бекенд віддає лише картку (без video, cues, gaps), тоді беремо їх із вбудованого JSON;
+  // прибрати, коли бекенд віддаватиме повні дані для всіх уроків.
+  const lesson = remote.video && remote.cues && remote.gaps
+    ? remote as Lesson & { videoUrl?: string | null }
+    : { ...await loadBundledLesson(lessonId), videoUrl: remote.videoUrl }
   // videoUrl відносний (/api/v1/content/videos/...): лишаємо його same-origin, /api/* проксіює vercel.json,
   // бо CSP media-src дозволяє лише 'self'.
   if (lesson.video?.type === 'file' && lesson.videoUrl) return { ...lesson, video: { ...lesson.video, src: lesson.videoUrl } }
