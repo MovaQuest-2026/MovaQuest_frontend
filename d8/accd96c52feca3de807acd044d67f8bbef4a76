@@ -1,0 +1,36 @@
+src/types/lesson.ts
+  s_8bf749f267a132::t_058b003942cf25 37,41-43
+CLAUDE.md
+  s_b62947fb16c121::t_d50cad540cbc1f 39
+  s_8bf749f267a132::t_7f08a57171309c 26
+src/api/lessons.test.ts
+  s_8bf749f267a132::t_058b003942cf25 3,8,146-156,159-162,166-172
+src/api/getLesson.ts
+  s_8bf749f267a132::t_fb55dc2a57a824 2,4-5,9-12,14-21,24-38
+docs/adding-videos.md
+  s_b62947fb16c121::t_d50cad540cbc1f 155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d8accd96c52feca3de807acd044d67f8bbef4a76",
+  "prompts": {},
+  "sessions": {
+    "s_8bf749f267a132": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6273151c-c582-408b-9693-87ac77b79610",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    },
+    "s_b62947fb16c121": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4e48e6c-7e04-461f-ba3b-67d96fd0a065",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
