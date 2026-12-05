@@ -163,6 +163,16 @@ describe('backend lesson catalog', () => {
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
+  it('falls back to the bundled lesson when the backend returns only the card', async () => {
+    vi.stubEnv('VITE_MOCK_LESSONS', 'true')
+    const bundled = await getLesson('breaking-bad')
+    vi.stubEnv('VITE_MOCK_LESSONS', 'false')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(backendLesson)))
+    const lesson = await getLesson('breaking-bad')
+    expect(lesson.gaps).toEqual(bundled.gaps)
+    expect(lesson.video).toEqual({ type: 'file', src: backendLesson.videoUrl })
+  })
+
   it('retries a lesson after a failed request', async () => {
     const fetch = vi.fn()
       .mockResolvedValueOnce(json({ detail: 'Not found' }, 404))
