@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { normalize } from '../lib/matchAnswer'
-import { getLesson } from './getLesson'
+import { getLesson, resetLessonCache } from './getLesson'
 import { getLatestLessonId, getLessons, resetLessonsCache, sortByAddedAt } from './getLessons'
 
 beforeEach(() => {
   resetLessonsCache()
+  resetLessonCache()
   vi.stubEnv('VITE_MOCK_LESSONS', 'true')
 })
 
@@ -142,28 +143,33 @@ describe('backend lesson catalog', () => {
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
-  it('overrides file video URLs while keeping the local lesson data unchanged', async () => {
-    vi.stubEnv('VITE_MOCK_LESSONS', 'true')
-    const bundled = await getLesson('breaking-bad')
-    vi.stubEnv('VITE_MOCK_LESSONS', 'false')
-    const fetch = vi.fn().mockResolvedValue(json([backendLesson]))
+  it('loads the full lesson from the detail endpoint and plays videoUrl same-origin', async () => {
+    const detail = {
+      ...backendLesson,
+      id: 'spanish-clip-001',
+      videoUrl: '/api/v1/content/videos/spanish-clip-001.mp4',
+      targetLanguage: 'es',
+      video: { type: 'file', src: '/old.mp4' },
+      cues: [{ start: 0.1, end: 7.6, es: 'porque', tr: { en: 'because', uk: 'тому що' } }],
+      gaps: [{ id: 'porque', kind: 'quiz', pauseAt: 7.5, context: '___', options: ['porque'], answer: 'porque', accept: [], translation: { en: 'because', uk: 'тому що' }, maxAttempts: 3 }],
+    }
+    const fetch = vi.fn().mockResolvedValue(json(detail))
     vi.stubGlobal('fetch', fetch)
 
-    expect(await getLesson('breaking-bad')).toEqual({
-      ...bundled,
-      video: { ...bundled.video, src: backendLesson.videoUrl },
-    })
-    vi.stubEnv('VITE_MOCK_LESSONS', 'true')
-    expect(await getLesson('breaking-bad')).toEqual(bundled)
+    const lesson = await getLesson('spanish-clip-001')
+    expect(lesson).toEqual({ ...detail, video: { type: 'file', src: detail.videoUrl } })
+    expect(fetch).toHaveBeenCalledWith('/api/v1/content/lessons/spanish-clip-001', expect.objectContaining({ method: 'GET' }))
+    expect(await getLesson('spanish-clip-001')).toBe(lesson)
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
-  it.each(['missing entry', 'null video URL'])('keeps the bundled video with %s', async (scenario) => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json([
-      { ...backendLesson, id: scenario === 'missing entry' ? 'other' : 'breaking-bad', videoUrl: null },
-    ])))
-    const lesson = await getLesson('breaking-bad')
-    expect(lesson.video).toEqual({ type: 'file', src: '/clips/breaking-bad/video.mp4' })
+  it('retries a lesson after a failed request', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(json({ detail: 'Not found' }, 404))
+      .mockResolvedValueOnce(json({ ...backendLesson, id: 'x', video: { type: 'file', src: '/v.mp4' }, cues: [], gaps: [] }))
+    vi.stubGlobal('fetch', fetch)
+    await expect(getLesson('x')).rejects.toThrow()
+    expect((await getLesson('x')).video).toEqual({ type: 'file', src: backendLesson.videoUrl })
   })
 
   it.each(['network', '404', '500', '503', 'invalid JSON', 'empty'])('falls back after %s and retries later', async (failure) => {
