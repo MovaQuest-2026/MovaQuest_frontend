@@ -7,6 +7,7 @@ import { useDictionary, type DictionaryEntry, type DictionaryLesson } from '../f
 import { localize, translate } from '../i18n/localize'
 import { normalize } from '../lib/matchAnswer'
 import { useUserStore } from '../store/useUserStore'
+import { LessonCover } from '../components/LessonCover'
 
 type Filter = 'all' | 'learned' | 'toLearn'
 type Sort = 'lesson' | 'alpha'
@@ -187,7 +188,7 @@ function LessonHeader({ lesson }: { lesson: DictionaryLesson }) {
   const done = lesson.entries.filter((e) => e.status === 'learned').length
   return (
     <div className="dict-lesson">
-      <img className="dict-lesson__cover" src={lesson.cover} alt="" loading="lazy" />
+      <LessonCover className="dict-lesson__cover" video={lesson.video} cover={lesson.cover} />
       <strong>{localize(lesson.title, lang)}</strong>
       <span className="dict-lesson__count">
         {done}/{lesson.entries.length}

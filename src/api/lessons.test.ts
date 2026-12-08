@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { normalize } from '../lib/matchAnswer'
 import { getLesson, resetLessonCache } from './getLesson'
 import { getLatestLessonId, getLessons, resetLessonsCache, sortByAddedAt } from './getLessons'
+import { BACKEND_WAIT_MS } from './http'
 
 beforeEach(() => {
   resetLessonsCache()
@@ -16,11 +17,11 @@ afterEach(() => {
 })
 
 const PLAYABLE = [
-  'breaking-bad',
   'shrek-burro',
   'office-espanol',
   'trabalenguas',
   'el-cliente',
+  'breaking-bad',
   'food-quiz',
   'picture-words',
   'words-quiz',
@@ -73,11 +74,10 @@ describe('lessons api', () => {
     }
   })
 
-  it('puts pinned and then the newest lessons first and opens the pinned one', async () => {
-    const card = (id: string, addedAt?: string, pinned?: boolean) => ({ id, addedAt, pinned }) as never
+  it('puts the newest lessons first and opens the newest one', async () => {
+    const card = (id: string, addedAt?: string) => ({ id, addedAt }) as never
     expect(sortByAddedAt([card('old', '2026-01-01'), card('none'), card('a', '2026-02-01'), card('b', '2026-02-01')]).map((l: { id: string }) => l.id)).toEqual(['a', 'b', 'old', 'none'])
-    expect(sortByAddedAt([card('new', '2026-03-01'), card('pin', '2026-01-01', true), card('a', '2026-02-01')]).map((l: { id: string }) => l.id)).toEqual(['pin', 'new', 'a'])
-    expect(await getLatestLessonId()).toBe('breaking-bad')
+    expect(await getLatestLessonId()).toBe('shrek-burro')
   })
 
   it('rejects an unknown lesson id', async () => {
@@ -93,7 +93,6 @@ const backendLesson = {
   durationSec: 30,
   cover: '/clips/breaking-bad/cover.jpg',
   addedAt: '2026-01-01',
-  pinned: false,
   comingSoon: false,
   videoUrl: '/api/v1/content/videos/breaking-bad.mp4',
 }
@@ -103,18 +102,18 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 describe('backend lesson catalog', () => {
   beforeEach(() => vi.stubEnv('VITE_MOCK_LESSONS', 'false'))
 
-  it('maps every entry, preserves cover paths, and sorts pinned first and undated last', async () => {
+  it('maps every entry, preserves cover paths, and sorts newest first and undated last', async () => {
     const fetch = vi.fn().mockResolvedValue(json([
       { ...backendLesson, id: 'undated', durationSec: null, addedAt: null, videoUrl: null, cover: null },
       backendLesson,
       { ...backendLesson, id: 'new', addedAt: '2026-02-01' },
-      { ...backendLesson, id: 'pinned', pinned: true },
+      { ...backendLesson, id: 'newest', addedAt: '2026-03-01' },
       { ...backendLesson, id: 'soon', comingSoon: true, addedAt: '2026-02-01' },
     ]))
     vi.stubGlobal('fetch', fetch)
 
     const list = await getLessons()
-    expect(list.map((l) => l.id)).toEqual(['pinned', 'new', 'soon', 'breaking-bad', 'undated'])
+    expect(list.map((l) => l.id)).toEqual(['newest', 'new', 'soon', 'breaking-bad', 'undated'])
     expect(list[3]).toEqual(backendLesson)
     expect(list[4]).toEqual({
       ...backendLesson,
@@ -127,7 +126,7 @@ describe('backend lesson catalog', () => {
     expect(fetch).toHaveBeenCalledWith('/api/v1/content/lessons', expect.objectContaining({
       method: 'GET', credentials: 'same-origin',
     }))
-    expect(await getLatestLessonId()).toBe('pinned')
+    expect(await getLatestLessonId()).toBe('newest')
   })
 
   it('shares in-flight and resolved catalog requests', async () => {
@@ -195,6 +194,42 @@ describe('backend lesson catalog', () => {
     expect(list.map((l) => l.id)).toEqual([...PLAYABLE, 'tiktok-street'])
     expect(await getLessons()).toEqual([backendLesson])
     expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('starts from the bundled catalog while the backend wakes up, then adds the backend one', async () => {
+    vi.useFakeTimers()
+    let respond!: (response: Response) => void
+    const fetch = vi.fn(() => new Promise<Response>((resolve) => { respond = resolve }))
+    vi.stubGlobal('fetch', fetch)
+
+    const first = getLessons()
+    await vi.advanceTimersByTimeAsync(BACKEND_WAIT_MS)
+    expect((await first).map((l) => l.id)).toEqual([...PLAYABLE, 'tiktok-street'])
+    respond(json([{ ...backendLesson, id: 'fresh', addedAt: '2026-12-01' }]))
+    await vi.runAllTimersAsync()
+    vi.useRealTimers()
+    // Каталог бекенду першим, а вбудовані уроки лишаються, щоб уже відкритий не випав зі стрічки.
+    expect((await getLessons()).map((l) => l.id)).toEqual(['fresh', ...PLAYABLE, 'tiktok-street'])
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens bundled lessons without waiting for a sleeping backend, and waits only once', async () => {
+    vi.useFakeTimers()
+    const pending: ((r: Response) => void)[] = []
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { pending.push(resolve) })))
+    const lesson = getLesson('shrek-burro')
+    await vi.advanceTimersByTimeAsync(BACKEND_WAIT_MS)
+    vi.useRealTimers()
+    expect((await lesson).id).toBe('shrek-burro')
+    // Бекенд уже не встиг: наступний вбудований урок не чекає таймауту.
+    expect((await getLesson('office-espanol')).id).toBe('office-espanol')
+    // Бекенд прокинувся: знову чекаємо його відповіді.
+    for (const resolve of pending) resolve(json({ detail: 'Not found' }, 404))
+  })
+
+  it('uses the bundled lesson when the backend does not know it', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ detail: 'Not found' }, 404)))
+    expect((await getLesson('breaking-bad')).id).toBe('breaking-bad')
   })
 
   it('reads the mock switch at call time even with a cached backend catalog', async () => {

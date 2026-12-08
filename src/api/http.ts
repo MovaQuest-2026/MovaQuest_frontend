@@ -47,7 +47,9 @@ async function send(path: string, init: RequestInit): Promise<Response> {
     if (csrf) headers.set('X-CSRF-Token', csrf)
   }
   try {
-    return await fetch(`${API_BASE}${path}`, { ...init, method, headers, credentials: 'same-origin' })
+    const res = await fetch(`${API_BASE}${path}`, { ...init, method, headers, credentials: 'same-origin' })
+    backendAsleep = false
+    return res
   } catch {
     throw new NetworkError('network')
   }
@@ -60,6 +62,28 @@ async function send(path: string, init: RequestInit): Promise<Response> {
 export function wakeBackend(): void {
   if (typeof fetch === 'undefined') return
   fetch('/api/health', { cache: 'no-store', credentials: 'omit' }).catch(() => {})
+}
+
+/**
+ * Безкоштовний Render прокидається до ~90 с. Там, де є вбудований резерв (каталог, вбудовані уроки),
+ * чекаємо бекенд не довше за це, а далі показуємо резерв. Теплий бекенд відповідає за ~1 с.
+ */
+export const BACKEND_WAIT_MS = 4000
+
+// Бекенд уже раз не встиг: далі не чекаємо його, доки не прийде будь-яка відповідь (send знімає прапорець).
+let backendAsleep = false
+
+/** Результат promise, якщо він встиг за ms, інакше undefined. Сам запит не скасовується. */
+export function within<T>(promise: Promise<T>, ms = BACKEND_WAIT_MS): Promise<T | undefined> {
+  if (backendAsleep) return Promise.resolve(undefined)
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<undefined>((resolve) => {
+    timer = setTimeout(() => {
+      backendAsleep = true
+      resolve(undefined)
+    }, ms)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
 const isCsrfFailure =(status: number, detail: string | null) => status === 403 && !!detail && /csrf/i.test(detail)

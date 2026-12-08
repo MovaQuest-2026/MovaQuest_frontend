@@ -6,6 +6,7 @@ import { AudioButton, Icon, StatusDot } from '../features/dictionary/parts'
 import { useDictionary } from '../features/dictionary/useDictionary'
 import { localize, translate } from '../i18n/localize'
 import { useUserStore } from '../store/useUserStore'
+import { LessonCover } from '../components/LessonCover'
 
 export function DictionaryWordPage() {
   const { lessonId = '', gapId = '' } = useParams()
@@ -84,7 +85,7 @@ export function DictionaryWordPage() {
             <section className="stack">
               <p className="dict-detail__eyebrow">{t('dictionary.detail.source')}</p>
               <div className="dict-source">
-                <img className="dict-source__cover" src={lesson.cover} alt="" />
+                <LessonCover className="dict-source__cover" video={lesson.video} cover={lesson.cover} />
                 <div className="dict-source__body">
                   <strong>{localize(lesson.title, lang)}</strong>
                   <span className="muted">{t('dictionary.detail.atTime', { time: formatTime(entry.pauseAt) })}</span>
