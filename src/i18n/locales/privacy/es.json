@@ -72,7 +72,9 @@
         { "h": "3.6. Analítica de uso" },
         { "p": "Podemos usar Google Analytics 4 para entender cómo se usa la aplicación. Recibe páginas vistas y eventos de aprendizaje: qué lección se empezó o terminó, el resultado de una respuesta (correcta / incorrecta / no se entendió), si fue por voz o texto, número de intentos, pistas mostradas, me gusta, guardados, compartidos, el modo de grabación elegido, el idioma de la interfaz y el nivel. Nunca enviamos a la analítica el texto de tus respuestas, audio, email ni nombre. Google Analytics también recoge datos técnicos (tipo de dispositivo, navegador, ubicación aproximada a partir de la IP) y usa sus propias cookies (_ga, _ga_*)." },
         { "h": "3.7. Datos técnicos" },
-        { "p": "Con cada solicitud, nuestros proveedores de alojamiento (Vercel, Render) procesan automáticamente la dirección IP, el User-Agent, la hora y la dirección solicitada en los registros del servidor para hacer funcionar y proteger el servicio." }
+        { "p": "Con cada solicitud, nuestros proveedores de alojamiento (Vercel, Render) procesan automáticamente la dirección IP, el User-Agent, la hora y la dirección solicitada en los registros del servidor para hacer funcionar y proteger el servicio." },
+        { "h": "3.8. Opiniones" },
+        { "p": "Si nos envías tu opinión (desde tu perfil o cuando la app te lo pregunta tras unos vídeos), guardamos tu valoración, el texto que escribes, el idioma de la interfaz, la versión de la app, la lección en la que estabas y un identificador aleatorio del dispositivo, para mejorar la app. Por favor, no incluyas datos personales en el texto." }
       ]
     },
     {

@@ -72,7 +72,9 @@
         { "h": "3.6. Usage analytics" },
         { "p": "We may use Google Analytics 4 to understand how the app is used. It receives page views and learning events: which lesson was started or finished, the result of an answer (correct / wrong / unclear), voice or text, number of attempts, hints shown, likes, saves, shares, the chosen recording mode, interface language and level. We never send the text of your answers, audio, email or name to analytics. Google Analytics also collects technical data (device type, browser, approximate location from the IP address) and sets its own cookies (_ga, _ga_*)." },
         { "h": "3.7. Technical data" },
-        { "p": "With every request our hosting providers (Vercel, Render) automatically process the IP address, User-Agent, time and requested address in server logs to run and protect the service." }
+        { "p": "With every request our hosting providers (Vercel, Render) automatically process the IP address, User-Agent, time and requested address in server logs to run and protect the service." },
+        { "h": "3.8. Feedback" },
+        { "p": "If you send feedback (from your profile or when the app asks after a few videos), we store your rating, the text you write, the interface language, the app version, the lesson you were on and a random device identifier, to improve the app. Please don't include personal information in the text." }
       ]
     },
     {

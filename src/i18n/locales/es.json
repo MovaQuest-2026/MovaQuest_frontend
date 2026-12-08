@@ -388,5 +388,22 @@
     "accept": "Aceptar",
     "decline": "Rechazar",
     "privacy": "Política de privacidad"
+  },
+  "feedback": {
+    "title": "¿Qué te parece MovaQuest?",
+    "ratingLabel": "Tu valoración",
+    "ratingLow": "No me gusta",
+    "ratingHigh": "Me encanta",
+    "messageLabel": "¿Qué podemos mejorar? (opcional)",
+    "messagePlaceholder": "Vídeos, reconocimiento de voz, cualquier cosa que te haya molestado…",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "later": "Ahora no",
+    "error": "No se pudo enviar tu opinión. Comprueba la conexión e inténtalo de nuevo.",
+    "thanksTitle": "¡Gracias!",
+    "thanksBody": "Tu opinión nos ayuda a mejorar la app.",
+    "profileTitle": "Opinión",
+    "profileHint": "Cuéntanos qué funciona y qué no. Leemos todos los mensajes.",
+    "profileButton": "Enviar opinión"
   }
 }

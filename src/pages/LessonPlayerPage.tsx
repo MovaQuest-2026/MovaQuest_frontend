@@ -24,6 +24,8 @@ import { DevSpeechPanel } from '../features/speech/DevSpeechPanel'
 import { usePlayerStore } from '../store/usePlayerStore'
 import { useUserStore } from '../store/useUserStore'
 import { feedReviewDue } from '../features/review/feedReview'
+import { FeedbackDialog } from '../features/feedback/FeedbackDialog'
+import { countFeedSwipe, feedbackDue } from '../features/feedback/feedbackPrompt'
 
 const FEED_TRANSITION_MS = 220
 /** Два дотики по відео швидше за цей час і ближче за DOUBLE_TAP_DIST: лайк (перший дотик уже поставив паузу, її знімаємо). */
@@ -103,6 +105,7 @@ export function LessonPlayerPage() {
     const height = mainRef.current?.clientHeight ?? window.innerHeight
     moveLayers(dir === 'next' ? -height : height, `transform ${FEED_TRANSITION_MS}ms cubic-bezier(0.4, 0, 0.9, 0.6)`)
     const key = location.key
+    countFeedSwipe(lessonId, target)
     motionTimer.current = window.setTimeout(async () => {
       const review = await feedReviewDue(lessonId, target)
       if (navigationKey.current !== key) return
@@ -147,6 +150,10 @@ export function LessonPlayerPage() {
   const commentsOpen = commentsFor === lessonId
   const closeComments = useCallback(() => setCommentsFor(null), [])
   const [statsRevision, setStatsRevision] = useState(0)
+  // Після FEEDBACK_AFTER_SWIPES гортань один раз просимо відгук, не посеред відповіді. Поки вікно відкрите, відео стоїть
+  // (статус лишається playing), тож вікно не зникає саме; закриття позначає, що вже питали.
+  const feedbackOpen = useUserStore(feedbackDue) && started && machine?.status === 'playing' && !commentsOpen
+  const closeFeedback = useCallback(() => useUserStore.setState({ feedbackAsked: true }), [])
 
   useEffect(() => {
     let cancelled = false
@@ -414,7 +421,7 @@ export function LessonPlayerPage() {
   const playing = machine.status === 'playing'
   const gap = currentGap(lesson, machine)
   const answering = isAnswering(machine) || machine.status === 'feedback'
-  const shouldPlay = started && playing && !userPaused && !commentsOpen
+  const shouldPlay = started && playing && !userPaused && !commentsOpen && !feedbackOpen
   const showControls = started && (playing || machine.status === 'awaitingAnswer')
 
   return (
@@ -525,6 +532,7 @@ export function LessonPlayerPage() {
           />
         )}
 
+        {feedbackOpen && <FeedbackDialog source="feed" lessonId={lesson.id} onClose={closeFeedback} />}
         {commentsOpen && (
           <CommentsSheet lessonId={lesson.id} onClose={closeComments} onPosted={() => setStatsRevision((r) => r + 1)} />
         )}

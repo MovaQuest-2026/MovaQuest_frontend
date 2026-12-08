@@ -34,6 +34,8 @@ describe('useUserStore', () => {
       activeLessons: {},
       speakMode: null,
       lessonsSinceReview: 0,
+      feedSwipes: 0,
+      feedbackAsked: false,
     })
     expect(migrateUserState({ subtitleMode: 'off' }, 2)).toMatchObject({ subtitleLangs: [] })
   })
@@ -44,12 +46,19 @@ describe('useUserStore', () => {
       micPermission: 'granted',
       speakMode: null,
       lessonsSinceReview: 0,
+      feedSwipes: 0,
+      feedbackAsked: false,
     })
   })
 
   it('adds the review counter in v13 and preserves it on subsequent loads', () => {
-    expect(migrateUserState({ speakMode: 'hold' }, 12)).toEqual({ speakMode: 'hold', lessonsSinceReview: 0 })
-    expect(migrateUserState({ lessonsSinceReview: 49 }, 13)).toEqual({ lessonsSinceReview: 49 })
+    expect(migrateUserState({ speakMode: 'hold' }, 12)).toMatchObject({ speakMode: 'hold', lessonsSinceReview: 0 })
+    expect(migrateUserState({ lessonsSinceReview: 49 }, 13)).toMatchObject({ lessonsSinceReview: 49 })
+  })
+
+  it('adds the feedback prompt state in v14 and keeps it afterwards', () => {
+    expect(migrateUserState({ lessonsSinceReview: 3 }, 13)).toEqual({ lessonsSinceReview: 3, feedSwipes: 0, feedbackAsked: false })
+    expect(migrateUserState({ feedSwipes: 5, feedbackAsked: true }, 14)).toEqual({ feedSwipes: 5, feedbackAsked: true })
   })
 
   it('toggles liked and saved lessons', () => {
