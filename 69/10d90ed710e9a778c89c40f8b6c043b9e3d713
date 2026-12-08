@@ -1,0 +1,19 @@
+src/index.css
+  s_7977cc51c6cf5d::t_75d38e4eb4a756 3601,3604
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6910d90ed710e9a778c89c40f8b6c043b9e3d713",
+  "prompts": {},
+  "sessions": {
+    "s_7977cc51c6cf5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "687f2e43-f644-45ba-b986-1a14c5d62e54",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
