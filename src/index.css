@@ -3598,8 +3598,10 @@ h3,
     background: transparent;
   }
 
+  /* У плеєрі рейка темна, як відео: прозора показувала б світлий фон сторінки під білими підписами. */
   .tabbar--video {
     --tabbar-border: transparent;
+    background: var(--tabbar-bg);
   }
 
   .tabbar__brand {
