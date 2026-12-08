@@ -64,6 +64,10 @@ interface UserState {
   /** Збережені уроки (закладка в стрічці). */
   savedLessons: string[]
   lessonsSinceReview: number
+  /** Скільки разів гортали стрічку (рахуємо лише до FEEDBACK_AFTER_SWIPES). */
+  feedSwipes: number
+  /** Вікно відгуку після стрічки вже показували: більше саме не з'являється (у профілі воно є завжди). */
+  feedbackAsked: boolean
 
   setAccount: (account: Account | null) => void
   /** Акаунт видалено на сервері: виходимо й прибираємо з пристрою все, що йому належало (прогрес, кеш, реакції, мета). */
@@ -125,6 +129,7 @@ export function createUserId(): string {
  * v9: прогрес лише в акаунта (learnedWords, progressByAccount); гостьовий прогрес відкидається.
  * v11: знімок незавершеного уроку має час (`{ machine, updatedAt }`), activeLessons стали частиною прогресу акаунта.
  * v12: спосіб голосової відповіді (speakMode); null, тож і наявних користувачів спитаємо на першій паузі.
+ * v14: лічильник гортань стрічки й прапорець показаного відгуку (feedSwipes, feedbackAsked).
  */
 export function migrateUserState(persisted: unknown, version: number): Record<string, unknown> {
   let state = { ...(persisted as Record<string, unknown>) }
@@ -165,6 +170,7 @@ export function migrateUserState(persisted: unknown, version: number): Record<st
   }
   if (version < 12) state = { ...state, speakMode: null }
   if (version < 13) state = { ...state, lessonsSinceReview: 0 }
+  if (version < 14) state = { ...state, feedSwipes: 0, feedbackAsked: false }
   return state
 }
 
@@ -191,6 +197,8 @@ export const useUserStore = create<UserState>()(
       likedLessons: [],
       savedLessons: [],
       lessonsSinceReview: 0,
+      feedSwipes: 0,
+      feedbackAsked: false,
 
       // Прогрес належить акаунту: при виході зберігаємо його, при вході повертаємо; гість починає з порожнього.
       // Незавершені уроки гостя після входу переходять в акаунт (якщо в нього цього уроку ще немає).
@@ -282,7 +290,7 @@ export const useUserStore = create<UserState>()(
     }),
     {
       name: 'movaquest-user-v1',
-      version: 13,
+      version: 14,
       migrate: (persisted, version) => migrateUserState(persisted, version) as unknown as UserState,
     },
   ),

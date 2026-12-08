@@ -15,7 +15,7 @@ const VELOCITY_WINDOW_MS = 120
 const WHEEL_MIN = 60
 const WHEEL_COOLDOWN_MS = 900
 /** Зони, де вертикальний жест належить самому елементу (скрол фраз, повзунок, кнопки). */
-const IGNORE = '.gap-panel, .player-controls, .player-topbar, .dev-panel, .action-rail, .comments-sheet, .result-modal, .signin-prompt'
+const IGNORE = '.gap-panel, .player-controls, .player-topbar, .dev-panel, .action-rail, .comments-sheet, .result-modal, .signin-prompt, .dialog-backdrop'
 
 interface FeedGestureOptions {
   /** Чи є сусідній урок у цьому напрямку. */
@@ -51,7 +51,7 @@ export function useFeedGestures(options: FeedGestureOptions) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
-      if (target?.closest('input, textarea, select')) return
+      if (target?.closest('input, textarea, select, [role="dialog"]')) return
       if (e.key === 'ArrowDown' || e.key === 'PageDown') opts.current.onCommit('next', 0)
       else if (e.key === 'ArrowUp' || e.key === 'PageUp') opts.current.onCommit('prev', 0)
       else return

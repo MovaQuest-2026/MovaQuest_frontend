@@ -516,8 +516,24 @@ img {
   z-index: 30;
 }
 
-.speak-mode:focus {
+.speak-mode:focus,
+.feedback:focus {
   outline: none;
+}
+
+/* Відгук про застосунок: підписи країв шкали 1–5 під кнопками. */
+.feedback__scale {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* П'ять цифр в один рядок на 360px: звичайні 64px не влазять. */
+.feedback .segmented__item {
+  min-width: var(--tap);
+}
+
+.feedback textarea {
+  resize: vertical;
 }
 
 .speak-mode__options {

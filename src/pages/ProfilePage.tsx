@@ -11,6 +11,7 @@ import { StepSlider } from '../components/StepSlider'
 import { TabBar } from '../components/TabBar'
 import { ThemePicker } from '../components/ThemePicker'
 import { useMicTest } from '../features/speech/useMicTest'
+import { FeedbackDialog } from '../features/feedback/FeedbackDialog'
 import { SUPPORTED_LANGUAGES } from '../i18n'
 import { formatRate } from '../lib/formatRate'
 import {
@@ -33,6 +34,7 @@ export function ProfilePage() {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleteState, setDeleteState] = useState<'idle' | 'busy' | 'error' | 'signInAgain'>('idle')
   const [accountDeleted, setAccountDeleted] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const mic = useMicTest()
   const navigate = useNavigate()
   const account = useUserStore((s) => s.account)
@@ -276,6 +278,16 @@ export function ProfilePage() {
             {mic.state === 'error' && <p className="notice notice--error">{t('profile.mic.error')}</p>}
           </div>
         </section>
+        <section className="settings-group">
+          <h2 className="settings-group__title">{t('feedback.profileTitle')}</h2>
+          <div className="settings-group__body">
+            <p className="muted">{t('feedback.profileHint')}</p>
+            <button type="button" className="btn btn--block" onClick={() => setFeedbackOpen(true)}>
+              {t('feedback.profileButton')}
+            </button>
+          </div>
+        </section>
+
         {/* Видалення акаунта (вимога Google Play і GDPR): наприкінці профілю, з підтвердженням. */}
         {account && (
           <section className="settings-group">
@@ -295,6 +307,7 @@ export function ProfilePage() {
       </main>
       <TabBar />
 
+      {feedbackOpen && <FeedbackDialog source="profile" onClose={() => setFeedbackOpen(false)} />}
       {confirmDelete && (
         <div className="dialog-backdrop" onClick={closeDelete}>
           <div

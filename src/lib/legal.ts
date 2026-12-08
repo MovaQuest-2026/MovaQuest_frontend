@@ -3,7 +3,7 @@
 export const LEGAL = {
   controller: 'FOP Voitsekhovskyi Oleksandr Vitaliiovych, Vinnytsia, Ukraine',
   email: 'info@movaquest.biz.ua',
-  updated: '2026-12-02',
+  updated: '2026-12-08',
   deletionDays: 30,
   analyticsMonths: 14,
   logsDays: 30,

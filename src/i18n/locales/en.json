@@ -387,5 +387,22 @@
     "accept": "Accept",
     "decline": "Decline",
     "privacy": "Privacy policy"
+  },
+  "feedback": {
+    "title": "How do you like MovaQuest?",
+    "ratingLabel": "Your rating",
+    "ratingLow": "Not good",
+    "ratingHigh": "Love it",
+    "messageLabel": "What should we improve? (optional)",
+    "messagePlaceholder": "Videos, speech recognition, anything that got in your way…",
+    "send": "Send",
+    "sending": "Sending…",
+    "later": "Not now",
+    "error": "Couldn't send your feedback. Check your connection and try again.",
+    "thanksTitle": "Thank you!",
+    "thanksBody": "Your feedback helps us make the app better.",
+    "profileTitle": "Feedback",
+    "profileHint": "Tell us what works and what doesn't. We read every message.",
+    "profileButton": "Send feedback"
   }
 }
