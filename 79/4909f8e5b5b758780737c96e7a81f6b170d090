@@ -1,0 +1,50 @@
+src/pages/LessonsPage.tsx
+  s_7977cc51c6cf5d::t_08e89eee75e837 9,99
+src/pages/DictionaryPage.tsx
+  s_7977cc51c6cf5d::t_08e89eee75e837 10,191
+src/components/LessonCover.tsx
+  s_7977cc51c6cf5d::t_82ddda1f624390 1-2,6,8,12,15-17
+  s_7977cc51c6cf5d::t_9e46b4ad686fd3 3-5,7,9-11,13-14,18
+src/api/http.ts
+  s_7977cc51c6cf5d::t_a5084aa651e5ab 67-72,76-77,87-88
+  s_7977cc51c6cf5d::t_a0ad63c830ee18 50-52,73-75,78-86
+src/features/dictionary/useDictionary.ts
+  s_7977cc51c6cf5d::t_08e89eee75e837 26-27,93
+src/api/getLessons.ts
+  s_7977cc51c6cf5d::t_a5084aa651e5ab 2,18,36-37,40-47,49-60,62-70,72
+src/api/getLesson.ts
+  s_7977cc51c6cf5d::t_a5084aa651e5ab 2,30-36,41
+src/pages/DictionaryWordPage.tsx
+  s_7977cc51c6cf5d::t_08e89eee75e837 9,88
+src/api/lessons.test.ts
+  s_7977cc51c6cf5d::t_22ff47bdabd8d6 5,24,77-78,80,105,110,116,129,199-215,217,220-223,228-233
+  s_7977cc51c6cf5d::t_a0ad63c830ee18 216,218-219,224-227
+  s_7977cc51c6cf5d::t_8b5f06488efcc4 234
+src/mocks/lessons/index.json
+  s_7977cc51c6cf5d::t_a5084aa651e5ab 17
+CLAUDE.md
+  s_7977cc51c6cf5d::t_82ddda1f624390 42
+  s_7977cc51c6cf5d::t_5a766b58765167 40-41
+docs/adding-videos.md
+  s_7977cc51c6cf5d::t_5a766b58765167 154
+src/pages/LessonPlayerPage.tsx
+  s_7977cc51c6cf5d::t_5a766b58765167 142-143
+src/features/player/video/preloadVideo.ts
+  s_7977cc51c6cf5d::t_82ddda1f624390 15-52,70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "794909f8e5b5b758780737c96e7a81f6b170d090",
+  "prompts": {},
+  "sessions": {
+    "s_7977cc51c6cf5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "687f2e43-f644-45ba-b986-1a14c5d62e54",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vindener <vindener12@gmail.com>"
+    }
+  }
+}
