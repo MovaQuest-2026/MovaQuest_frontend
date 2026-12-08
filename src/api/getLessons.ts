@@ -1,5 +1,5 @@
 import type { LessonSummary } from '../types/catalog'
-import { apiFetch } from './http'
+import { apiFetch, within } from './http'
 
 type BackendLesson = Omit<LessonSummary, 'durationSec' | 'cover' | 'addedAt' | 'videoUrl'> & {
   durationSec: number | null
@@ -15,15 +15,12 @@ const catalog = import.meta.glob<LessonSummary[]>('../mocks/lessons/index.json',
   import: 'default',
 })
 
-/**
- * Закріплені (pinned) першими, далі найновіші; з однаковою датою — у порядку каталогу. Без дати — в кінці.
- */
+/** Найновіші першими; з однаковою датою — у порядку каталогу. Без дати — в кінці. */
 export function sortByAddedAt(list: LessonSummary[]): LessonSummary[] {
   return list
     .map((lesson, i) => ({ lesson, i }))
     .sort(
       (a, b) =>
-        Number(!!b.lesson.pinned) - Number(!!a.lesson.pinned) ||
         (b.lesson.addedAt ?? '').localeCompare(a.lesson.addedAt ?? '') ||
         a.i - b.i,
     )
@@ -36,24 +33,43 @@ async function loadBundledCatalog(): Promise<LessonSummary[]> {
   return sortByAddedAt(await load())
 }
 
-async function loadBackendCatalog(): Promise<LessonSummary[]> {
+/** Каталог бекенду або null (помилка чи порожній). */
+async function fetchBackendCatalog(): Promise<LessonSummary[] | null> {
   try {
     const list = await apiFetch<BackendLesson[]>('/content/lessons')
-    if (list.length) {
-      return sortByAddedAt(list.map((lesson) => ({
-        ...lesson,
-        cover: lesson.cover ?? '',
-        durationSec: lesson.durationSec ?? undefined,
-        addedAt: lesson.addedAt ?? undefined,
-        videoUrl: lesson.videoUrl ?? undefined,
-      })))
-    }
+    if (!list.length) return null
+    return sortByAddedAt(list.map((lesson) => ({
+      ...lesson,
+      cover: lesson.cover ?? '',
+      durationSec: lesson.durationSec ?? undefined,
+      addedAt: lesson.addedAt ?? undefined,
+      videoUrl: lesson.videoUrl ?? undefined,
+    })))
   } catch {
-    lessonsCache = null
-    return loadBundledCatalog()
+    return null
   }
-  lessonsCache = null
-  return loadBundledCatalog()
+}
+
+async function loadBackendCatalog(): Promise<LessonSummary[]> {
+  const backend = fetchBackendCatalog()
+  const fast = await within(backend)
+  if (fast) return fast
+  const cache = lessonsCache
+  const bundled = await loadBundledCatalog()
+  if (fast === null) {
+    // Помилка: наступний виклик спробує бекенд знову.
+    lessonsCache = null
+  } else {
+    // Бекенд прокидається: перше відео з вбудованого каталогу. Коли бекенд відповість, наступні виклики
+    // отримають його каталог разом із вбудованими уроками, тож уже відкритий урок лишається в стрічці.
+    void backend.then((list) => {
+      if (list && lessonsCache === cache) {
+        const known = new Set(list.map((l) => l.id))
+        lessonsCache = Promise.resolve([...list, ...bundled.filter((l) => !known.has(l.id))])
+      }
+    })
+  }
+  return bundled
 }
 
 export function getLessons(): Promise<LessonSummary[]> {

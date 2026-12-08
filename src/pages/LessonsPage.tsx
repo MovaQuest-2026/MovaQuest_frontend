@@ -6,6 +6,7 @@ import { TabBar } from '../components/TabBar'
 import { localize } from '../i18n/localize'
 import { useUserStore, type CompletedLesson } from '../store/useUserStore'
 import type { LessonSummary } from '../types/catalog'
+import { LessonCover } from '../components/LessonCover'
 
 type LoadState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; lessons: LessonSummary[] }
 
@@ -93,21 +94,9 @@ function LessonCard({ lesson, result }: LessonCardProps) {
   const { t } = useTranslation()
   const lang = useUserStore((s) => s.interfaceLanguage)
   const saved = useUserStore((s) => s.account !== null && s.savedLessons.includes(lesson.id))
-  const [coverFailed, setCoverFailed] = useState(false)
-
   const body = (
     <>
-      {coverFailed ? (
-        <div className="lesson-card__cover" aria-hidden="true" />
-      ) : (
-        <img
-          className="lesson-card__cover"
-          src={lesson.cover}
-          alt=""
-          loading="lazy"
-          onError={() => setCoverFailed(true)}
-        />
-      )}
+      <LessonCover className="lesson-card__cover" video={lesson.videoUrl} cover={lesson.cover} />
       <div className="lesson-card__body">
         <h2 className="lesson-card__title">{localize(lesson.title, lang)}</h2>
         <p className="lesson-card__desc">{localize(lesson.description, lang)}</p>

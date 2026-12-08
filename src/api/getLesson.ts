@@ -1,5 +1,5 @@
 import type { Lesson } from '../types/lesson'
-import { apiFetch } from './http'
+import { apiFetch, within } from './http'
 
 // Вбудований мок лише для VITE_MOCK_LESSONS=true (тести, розробка без мережі).
 const bundled = import.meta.glob<Lesson>(['../mocks/lessons/*.json', '!../mocks/lessons/index.json'], {
@@ -27,11 +27,18 @@ async function loadBackendLesson(lessonId: string): Promise<Lesson> {
   return lesson
 }
 
+/** Урок, вбудований у білд, не чекає сплячого бекенду (і не ламається, якщо бекенд його не знає). */
+async function loadLesson(lessonId: string): Promise<Lesson> {
+  const remote = loadBackendLesson(lessonId)
+  if (!bundled[`../mocks/lessons/${lessonId}.json`]) return remote
+  return (await within(remote.catch(() => undefined))) ?? loadBundledLesson(lessonId)
+}
+
 export function getLesson(lessonId: string): Promise<Lesson> {
   if (import.meta.env.VITE_MOCK_LESSONS === 'true') return loadBundledLesson(lessonId)
   let hit = cache.get(lessonId)
   if (!hit) {
-    hit = loadBackendLesson(lessonId)
+    hit = loadLesson(lessonId)
     hit.catch(() => cache.delete(lessonId))
     cache.set(lessonId, hit)
   }

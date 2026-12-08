@@ -139,8 +139,8 @@ export function LessonPlayerPage() {
     // Наступне відео ще й починаємо завантажувати, а його перший кадр стає обкладинкою.
     for (const id of [feed.next, feed.prev]) {
       if (id) getLesson(id).then((l) => {
-        if (l.video.type === 'file' && id === feed.next) preloadVideo(l.video.src)
-        else new Image().src = l.cover
+        if (l.video.type !== 'file') new Image().src = l.cover
+        else if (id === feed.next) preloadVideo(l.video.src)
       }).catch(() => {})
     }
   }, [lessonId, feed.next, feed.prev])

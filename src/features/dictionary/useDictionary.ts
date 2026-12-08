@@ -23,6 +23,8 @@ export interface DictionaryLesson {
   id: string
   title: Localized
   cover: string
+  /** Файлове відео: обкладинка з його першого кадру (LessonCover). */
+  video?: string
   entries: DictionaryEntry[]
 }
 
@@ -88,6 +90,7 @@ export function useDictionary(): DictionaryState {
       id: lesson.id,
       title: lesson.title,
       cover: lesson.cover,
+      video: lesson.video.type === 'file' ? lesson.video.src : undefined,
       entries: lesson.gaps.map((gap) => {
         const attempted = active[lesson.id]?.machine.results.some((r) => r.gapId === gap.id) || Boolean(completed[lesson.id])
         const status: WordStatus = learned[lesson.id]?.includes(gap.id) ? 'learned' : attempted ? 'missed' : 'new'
